@@ -1,0 +1,621 @@
+﻿
+"use strict";
+
+/* ============================================================
+   GLOBAL SNOW
+   ============================================================ */
+(function(){
+  var c=document.getElementById("snow-canvas"),ctx=c.getContext("2d"),W,H,fl=[];
+  function rsz(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  rsz();window.addEventListener("resize",rsz);
+  for(var i=0;i<80;i++) fl.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:.8+Math.random()*2.8,vx:(Math.random()-.5)*.5,vy:.4+Math.random()*1.2,a:.3+Math.random()*.65,w:Math.random()*Math.PI*2,ws:.01+Math.random()*.02});
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    fl.forEach(function(f){
+      f.w+=f.ws;f.x+=f.vx+Math.sin(f.w)*.4;f.y+=f.vy;
+      if(f.y>H+10){f.y=-10;f.x=Math.random()*W;}
+      if(f.x>W+10)f.x=-10;if(f.x<-10)f.x=W+10;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fillStyle="rgba(255,255,255,"+f.a+")";ctx.fill();
+      var g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*2.8);
+      g.addColorStop(0,"rgba(200,180,255,"+(f.a*.28)+")");g.addColorStop(1,"rgba(200,180,255,0)");
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r*2.8,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ============================================================
+   MUSIC
+   ============================================================ */
+var audio=document.getElementById("bg-music");
+var btnP=document.getElementById("btn-play");
+var btnM=document.getElementById("btn-mute");
+var mpEl=document.getElementById("mp");
+var mStarted=false;
+
+function startMusic(){
+  if(mStarted)return;mStarted=true;
+  audio.volume=0.4;
+  audio.play().then(function(){
+    btnP.innerHTML="&#9646;&#9646;";
+  }).catch(function(e){
+    console.warn("Audio:",e);
+    btnP.innerHTML="&#9654;"; /* keep play icon if blocked */
+    mStarted=false;           /* allow retry on next interaction */
+  });
+  mpEl.classList.add("show");
+}
+btnP.addEventListener("click",function(){
+  if(audio.paused){audio.play();btnP.innerHTML="&#9646;&#9646;";}
+  else{audio.pause();btnP.innerHTML="&#9654;";}
+});
+btnM.addEventListener("click",function(){
+  audio.muted=!audio.muted;
+  btnM.innerHTML=audio.muted?"&#128263;":"&#128266;";
+});
+
+/* ============================================================
+   SCREEN NAVIGATION
+   ============================================================ */
+function goTo(id){
+  var old=document.querySelector(".screen.active");
+  var next=document.getElementById(id);
+  if(!next||old===next)return;
+  if(old) old.classList.remove("active");
+  next.classList.add("active");
+  /* reset scroll AFTER display:flex kicks in */
+  requestAnimationFrame(function(){ next.scrollTop=0; });
+}
+
+/* ============================================================
+   SCREEN 1 — OPEN GIFT (single tap/click, works everywhere)
+   ============================================================ */
+var giftDone = false;
+
+function showRipple(x, y){
+  var r = document.createElement("div");
+  r.className = "ripple";
+  r.style.left = x + "px";
+  r.style.top  = y + "px";
+  document.getElementById("s1").appendChild(r);
+  setTimeout(function(){ if(r.parentNode) r.parentNode.removeChild(r); }, 700);
+}
+
+function triggerOpen(){
+  if(giftDone) return;
+  giftDone = true;
+  startMusic();
+  animateOpen();
+}
+
+var s1 = document.getElementById("s1");
+
+/* Single unified handler — pointer events work on both touch and mouse */
+s1.addEventListener("pointerup", function(e){
+  e.preventDefault();
+  if(giftDone) return;
+  showRipple(e.clientX, e.clientY);
+  triggerOpen();
+});
+
+function animateOpen(){
+  var bow = document.getElementById("fs-bow");
+
+  /* 1. bow flies off upward */
+  bow.classList.add("opened");
+
+  /* 2. glow explosion from center */
+  setTimeout(function(){
+    var g = document.createElement("div");
+    g.className = "glow-exp";
+    document.body.appendChild(g);
+    setTimeout(function(){ if(g.parentNode) g.parentNode.removeChild(g); }, 1000);
+  }, 200);
+
+  /* 3. burst particles from center */
+  setTimeout(function(){
+    var burst = document.getElementById("burst");
+    var emj = ["\u2B50","\u2728","\uD83C\uDF76","\uD83C\uDF73","\u2744","\uD83D\uDC9C","\uD83D\uDC9B","\u2764\uFE0F","\uD83C\uDF84"];
+    for(var i = 0; i < 24; i++){
+      (function(){
+        var s = document.createElement("span");
+        s.className = "bstar";
+        s.innerHTML = emj[Math.floor(Math.random() * emj.length)];
+        s.style.cssText = "font-size:" + (1 + Math.random() * 1.6) + "em;left:50%;top:50%;";
+        burst.appendChild(s);
+        setTimeout(function(){
+          s.style.opacity = "1";
+          var ang = Math.random() * Math.PI * 2;
+          var dist = 80 + Math.random() * Math.min(window.innerWidth, window.innerHeight) * 0.4;
+          s.style.transform = "translate(calc(-50% + " + Math.cos(ang)*dist + "px),calc(-50% + " + Math.sin(ang)*dist + "px)) rotate(" + Math.random()*360 + "deg) scale(" + (0.7+Math.random()*.9) + ")";
+        }, 40);
+        setTimeout(function(){ s.style.opacity = "0"; }, 1200);
+      })();
+    }
+  }, 300);
+
+  /* 4. transition to memories screen */
+  setTimeout(function(){
+    goTo("smem");
+    initMemTree();
+  }, 1400);
+}
+
+
+
+/* ============================================================
+   SCREEN MEM — MEMORIES TREE
+   ============================================================ */
+function initMemTree(){
+  /* build twinkling lights on each row */
+  var lightColors=["#f7d794","#c97aff","#a0d8f4","#c8f0a0","#f7a0d8","#ff9898"];
+  ["ptl1","ptl2","ptl3"].forEach(function(id,ri){
+    var row=document.getElementById(id);
+    if(!row)return;
+    row.innerHTML="";
+    var count=6+ri*2;
+    for(var i=0;i<count;i++){
+      var l=document.createElement("div");
+      l.className="ptl";
+      var col=lightColors[i%lightColors.length];
+      l.style.background=col;
+      l.style.boxShadow="0 0 5px 2px "+col;
+      l.style.setProperty("--ptld",(0.6+Math.random()*1.2)+"s");
+      l.style.animationDelay=(Math.random()*1.5)+"s";
+      row.appendChild(l);
+    }
+  });
+}
+
+/* memories next button → transition → envelope */
+document.getElementById("btn-mem-next").addEventListener("click",function(){
+  goTo("strans");
+  runTransition();
+});
+
+function runTransition(){
+  /* particles */
+  var pf=document.getElementById("trans-particles");
+  pf.innerHTML="";
+  var cols=["rgba(180,100,255,.6)","rgba(140,60,220,.5)","rgba(220,160,255,.5)","rgba(100,40,200,.4)","rgba(255,200,255,.4)"];
+  for(var i=0;i<28;i++){
+    (function(){
+      var p=document.createElement("div");p.className="tp";
+      var sz=4+Math.random()*10;
+      var tx=(Math.random()-0.5)*200;
+      p.style.cssText=
+        "width:"+sz+"px;height:"+sz+"px;"+
+        "left:"+(Math.random()*100)+"%;bottom:-10px;"+
+        "background:"+cols[Math.floor(Math.random()*cols.length)]+";"+
+        "--tx:"+tx+"px;"+
+        "animation-duration:"+(4+Math.random()*5)+"s;"+
+        "animation-delay:"+(Math.random()*3)+"s;";
+      pf.appendChild(p);
+    })();
+  }
+
+  /* reset lines */
+  ["tl0","tl1","tl2"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.classList.remove("show");}
+  });
+  ["td0","td1","td2"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.classList.remove("active");
+  });
+
+  /* sequence */
+  var timings=[400,1300,2300];
+  timings.forEach(function(t,i){
+    setTimeout(function(){
+      var ln=document.getElementById("tl"+i);
+      var dot=document.getElementById("td"+i);
+      if(ln) ln.classList.add("show");
+      /* move active dot */
+      ["td0","td1","td2"].forEach(function(id){ document.getElementById(id).classList.remove("active"); });
+      if(dot) dot.classList.add("active");
+    },t);
+  });
+
+  /* icon swap */
+  setTimeout(function(){
+    var ic=document.getElementById("trans-icon");
+    if(ic){ ic.style.animation="none"; ic.textContent="\uD83D\uDC8C"; void ic.offsetWidth; ic.style.animation="transIconIn .5s cubic-bezier(.34,1.56,.64,1) both"; }
+  },1800);
+
+  /* auto-advance to envelope */
+  setTimeout(function(){
+    goTo("s3");
+  },3600);
+}
+
+/* ---- LIGHTBOX ---- */
+function openLightbox(orn){
+  var img=orn.querySelector("img");
+  if(!img)return; /* placeholder — no image to show */
+  document.getElementById("lb-img").src=img.src;
+  document.getElementById("lightbox").classList.add("open");
+}
+document.getElementById("lb-close").addEventListener("click",function(){
+  document.getElementById("lightbox").classList.remove("open");
+});
+document.getElementById("lightbox").addEventListener("click",function(e){
+  if(e.target===this) this.classList.remove("open");
+});
+
+/* ============================================================
+   SCREEN 3 — ENVELOPE
+   ============================================================ */
+var envDone=false;
+document.getElementById("env-scene").addEventListener("click",openEnv);
+document.getElementById("wax-seal").addEventListener("click",openEnv);
+
+function openEnv(){
+  if(envDone)return;envDone=true;
+  document.getElementById("env-flap").classList.add("open");
+  setTimeout(function(){document.getElementById("env-peek").classList.add("show");},700);
+  setTimeout(function(){buildLetter();goTo("s4");},1950);
+}
+
+/* ============================================================
+   SCREEN 4 — LETTER
+   ============================================================ */
+var letterText=[
+  "Merry Christmas, Baby!! \uD83C\uDF84",
+  "",
+  "First of all, I just want to say Merry Christmas! I know",
+  "this is our first Christmas together, kahit LDR tayo and",
+  "hindi natin kayang magkasama ngayon, I hope you still feel how special you are to me.",
+  "",
+  "I'm really happy that I met you. Thank you for coming",
+  "into my life and for giving me reasons to smile every day. I may not be the best at expressing my feelings, but I",
+  "hope you know that I genuinely appreciate you. I enjoy",
+  "every conversation, every little moment, and every chance I get to know you more.",
+  "",
+  "I know we're still in the getting to know each other",
+  "stage, and I'm not expecting everything to happen right away. I just want to continue showing you how sincere",
+  "I am through my words and actions. I hope I can make you feel special, appreciated, and happy.",
+  "",
+  "I also hope you enjoy the little Christmas gifts I",
+  "prepared for you. They're not much, but I hope they make you smile and remind you that someone is thinking of you, I may not be able to give you everything you want, but I",
+  "hope these little things make your Christmas a bit more special.",
+  "",
+  "If there's one thing I wish for this Christmas, it's the",
+  "chance to spend time with you in person someday.",
+  "Hopefully, sa susunod na Christmas, hindi na lang tayo",
+  "through screens.",
+  "",
+  "For now, please take care of yourself, enjoy your",
+  "Christmas, and don't forget to smile. You deserve all",
+  "the happiness in the world.",
+  "",
+  "And one last thing, I hope I get to be part of more of",
+  "your Christmases. No pressure, just a sincere wish from",
+  "someone who's happy to have you.",
+].join("\n");
+
+function buildLetter(){
+  document.getElementById("lsign").classList.remove("show");
+  document.getElementById("lnext").style.opacity="0";
+  typeIt("lbody",letterText,22,function(){
+    document.getElementById("lsign").classList.add("show");
+    document.getElementById("lnext").style.opacity="1";
+  });
+}
+
+/* writing sound — pencil MP3 */
+var pencilAudio = document.getElementById("pencil-sound");
+pencilAudio.volume = 0.55;
+
+function startPencil(){
+  if(pencilAudio.paused){
+    pencilAudio.currentTime = 0;
+    pencilAudio.play().catch(function(){});
+  }
+}
+function stopPencil(){
+  if(!pencilAudio.paused){
+    pencilAudio.pause();
+    pencilAudio.currentTime = 0;
+  }
+}
+
+function typeIt(id, text, speed, cb){
+  var el = document.getElementById(id);
+  el.innerHTML = "";
+  var cur = document.createElement("span");
+  cur.className = "cblink";
+  el.appendChild(cur);
+  var i = 0;
+  startPencil();
+  function tick(){
+    if(i < text.length){
+      cur.before(document.createTextNode(text[i]));
+      i++;
+      setTimeout(tick, speed + Math.random() * 16);
+    } else {
+      cur.remove();
+      stopPencil();
+      if(cb) cb();
+    }
+  }
+  tick();
+}
+
+document.getElementById("btn-to-finale").addEventListener("click",function(){
+  goTo("s5");buildStars();buildTreeDecos();startFinaleSnow();
+});
+
+/* ============================================================
+   PRINT / DOWNLOAD
+   ============================================================ */
+function runPrinterAnim(actionLabel, onDone){
+  var overlay=document.getElementById("print-overlay");
+  var paper=document.getElementById("printer-paper");
+  var statusEl=document.getElementById("printer-status");
+  var actionEl=document.getElementById("printer-action-label");
+
+  /* reset paper */
+  paper.innerHTML="";
+  paper.style.animation="none";
+  void paper.offsetWidth;
+  paper.style.animation="paperOut 2.8s cubic-bezier(.25,.46,.45,.94) .3s forwards";
+
+  statusEl.textContent="Printing\u2026";
+  actionEl.textContent=actionLabel;
+
+  /* add lines to paper with delay */
+  var lineCount=10;
+  for(var i=0;i<lineCount;i++){
+    (function(idx){
+      setTimeout(function(){
+        var ln=document.createElement("div");
+        ln.className="printer-line";
+        ln.style.width=(50+Math.random()*45)+"%";
+        ln.style.animationDelay="0s";
+        ln.style.marginTop=(idx===0?"14px":"8px");
+        paper.appendChild(ln);
+      }, 350 + idx*220);
+    })(i);
+  }
+
+  overlay.classList.add("show");
+
+  /* after 3.4s — done */
+  setTimeout(function(){
+    statusEl.textContent="Done! \u2728";
+    setTimeout(function(){
+      overlay.classList.remove("show");
+      if(onDone) onDone();
+    }, 700);
+  }, 3400);
+}
+
+/* ---- SAVE AS PDF (offline — print-to-iframe, no CDN needed) ---- */
+document.getElementById("btn-print-letter").addEventListener("click",function(){
+  runPrinterAnim("Preparing your letter...", function(){
+    downloadLetterPDF();
+  });
+});
+
+function downloadLetterPDF(){
+  /* Build a clean self-contained HTML document from the letter */
+  var bodyText = document.getElementById("lbody").innerText || "";
+
+  var html = [
+    '<!DOCTYPE html>',
+    '<html lang="en"><head>',
+    '<meta charset="UTF-8"/>',
+    '<title>Christmas Letter - December 25, 2024</title>',
+    '<style>',
+    '  @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&display=swap");',
+    '  @page { margin: 2cm; }',
+    '  * { box-sizing: border-box; margin: 0; padding: 0; }',
+    '  body {',
+    '    font-family: "Caveat", "Dancing Script", cursive;',
+    '    background: #fffdf5;',
+    '    color: #2a1808;',
+    '    padding: 48px 56px;',
+    '    line-height: 1.9;',
+    '    font-size: 12pt;',
+    '  }',
+    '  .outer-border {',
+    '    border: 1.5px solid rgba(200,170,120,0.6);',
+    '    border-radius: 4px;',
+    '    padding: 36px 44px;',
+    '    min-height: 90vh;',
+    '    position: relative;',
+    '  }',
+    '  .header {',
+    '    text-align: center;',
+    '    margin-bottom: 8px;',
+    '    font-size: 10pt;',
+    '    letter-spacing: 6px;',
+    '    color: #c88060;',
+    '  }',
+    '  .title {',
+    '    text-align: center;',
+    '    font-size: 15pt;',
+    '    font-weight: normal;',
+    '    color: #8b2020;',
+    '    margin-bottom: 4px;',
+    '    letter-spacing: 0.05em;',
+    '  }',
+    '  .date {',
+    '    text-align: right;',
+    '    font-size: 9pt;',
+    '    color: #a08060;',
+    '    font-style: italic;',
+    '    margin-bottom: 20px;',
+    '  }',
+    '  hr {',
+    '    border: none;',
+    '    border-top: 1px solid rgba(200,170,120,0.4);',
+    '    margin: 14px 0 22px;',
+    '  }',
+    '  .body {',
+    '    white-space: pre-wrap;',
+    '    font-size: 11.5pt;',
+    '    line-height: 1.95;',
+    '    color: #2a1808;',
+    '  }',
+    '  .sign {',
+    '    margin-top: 32px;',
+    '    text-align: right;',
+    '    font-style: italic;',
+    '    color: #6a3020;',
+    '    font-size: 11pt;',
+    '    line-height: 1.8;',
+    '  }',
+    '  .footer {',
+    '    margin-top: 36px;',
+    '    text-align: center;',
+    '    font-size: 9pt;',
+    '    color: rgba(160,128,96,0.5);',
+    '    letter-spacing: 3px;',
+    '  }',
+    '</style>',
+    '</head><body>',
+    '<div class="outer-border">',
+    '  <p class="header">* * * * *</p>',
+    '  <h1 class="title">A Christmas Letter For You</h1>',
+    '  <p class="date">December 25, 2024</p>',
+    '  <hr/>',
+    '  <div class="body">' + escapeHtml(bodyText) + '</div>',
+    '  <div class="sign">',
+    '    Your favorite person (hopefully). HAHAHA &hearts;<br/>',
+    '    &mdash; <em>Siya na \'yon</em>',
+    '  </div>',
+    '  <p class="footer">* * * * *</p>',
+    '</div>',
+    '</body></html>'
+  ].join("\n");
+
+  /* Create a hidden iframe, write the HTML into it, then trigger its print */
+  var iframe = document.createElement("iframe");
+  iframe.style.cssText = "position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;border:none;";
+  document.body.appendChild(iframe);
+
+  iframe.contentDocument.open();
+  iframe.contentDocument.write(html);
+  iframe.contentDocument.close();
+
+  /* Wait for iframe content to fully load before printing */
+  iframe.onload = function(){
+    setTimeout(function(){
+      iframe.contentWindow.focus();
+      iframe.contentWindow.print();
+      /* Remove iframe after print dialog closes */
+      setTimeout(function(){ document.body.removeChild(iframe); }, 2000);
+    }, 400);
+  };
+}
+
+function escapeHtml(str){
+  return str
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+/* ============================================================
+   SCREEN 5 — FINALE
+   ============================================================ */
+function buildStars(){
+  var field=document.getElementById("sf-stars");field.innerHTML="";
+  for(var i=0;i<90;i++){
+    var s=document.createElement("div");s.className="sdot";
+    var sz=.8+Math.random()*2.4;
+    s.style.cssText="width:"+sz+"px;height:"+sz+"px;left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;--td:"+(1.2+Math.random()*3)+"s;--tdelay:-"+(Math.random()*4)+"s;";
+    field.appendChild(s);
+  }
+}
+function buildTreeDecos(){
+  var td=[
+    {id:"t1",orns:3,colors:["#f7d794","#c97aff","#a0d8f4"]},
+    {id:"t2",orns:5,colors:["#c8f0a0","#f7a0d8","#f4c842","#a0a0f4"]},
+    {id:"t3",orns:6,colors:["#f0a0a0","#c97aff","#f7d794","#c8f0a0"]},
+    {id:"t4",orns:7,colors:["#f0a0a0","#f4c842","#a0f4c8","#f4a0d8","#a0a0f4"]}
+  ];
+  td.forEach(function(t){
+    var el=document.getElementById(t.id);if(!el)return;
+    while(el.firstChild)el.removeChild(el.firstChild);
+    t.colors.slice(0,t.orns).forEach(function(col,i){
+      var o=document.createElement("div");o.className="orn";
+      o.style.background=col;o.style.color=col;
+      o.style.left=(12+Math.random()*76)+"%";o.style.top=(18+Math.random()*62)+"%";
+      o.style.animationDelay=(Math.random()*2)+"s";el.appendChild(o);
+    });
+    for(var i=0;i<t.orns+2;i++){
+      var tl=document.createElement("div");tl.className="tl";
+      var tlc=["#f7d794","#c97aff","#a0d8f4","#c8f0a0","#f7a0d8"][i%5];
+      tl.style.background=tlc;tl.style.boxShadow="0 0 6px 2px "+tlc;
+      tl.style.left=(8+Math.random()*84)+"%";tl.style.top=(10+Math.random()*80)+"%";
+      tl.style.setProperty("--tld",(0.6+Math.random()*1.4)+"s");
+      tl.style.animationDelay=(Math.random()*1.5)+"s";el.appendChild(tl);
+    }
+  });
+}
+function startFinaleSnow(){
+  var c=document.getElementById("sf-snow"),ctx=c.getContext("2d");
+  function rsz(){c.width=c.offsetWidth||window.innerWidth;c.height=c.offsetHeight||window.innerHeight;}
+  rsz();window.addEventListener("resize",rsz);
+  var fl=[];
+  for(var i=0;i<60;i++) fl.push({x:Math.random()*800,y:Math.random()*600,r:1+Math.random()*2.5,vy:.4+Math.random()*1.2,vx:(Math.random()-.5)*.4,a:.3+Math.random()*.6});
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);
+    fl.forEach(function(f){
+      f.x+=f.vx;f.y+=f.vy;
+      if(f.y>c.height+5){f.y=-5;f.x=Math.random()*c.width;}
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fillStyle="rgba(255,255,255,"+f.a+")";ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+}
+
+document.getElementById("btn-spr").addEventListener("click",function(){
+  goTo("s6");typeIt("sbody",secretText,18,null);
+});
+
+/* ============================================================
+   SCREEN 6 — SECRET
+   ============================================================ */
+var secretText=[
+  "Okay, 'teh \u2014 ito na ang pinaka-secret part. \uD83E\uDD2B",
+  "",
+  "Hindi ko alam kung kailan tayo magiging \"kami\" o kung",
+  "paano mauuwi ang lahat ng 'to.",
+  "",
+  "Pero alam ko ito:",
+  "",
+  "Kapag naririnig ko ang mga Christmas songs, naiisip kita.",
+  "Kapag nakakakita ako ng cute na food, gusto kitang ipadala.",
+  "Kapag may nakakatawang nangyayari, ikaw ang gusto kong ikwento.",
+  "",
+  "At yun lang 'yon. Simple lang. \uD83C\uDF84",
+  "",
+  "Merry Christmas, pretty girl.",
+  "Sana masaya ka ngayon at palagi.",
+  "",
+  "\u2014 Siya pa rin. \uD83C\uDF81"
+].join("\n");
+
+document.getElementById("btn-replay").addEventListener("click",function(){
+  giftDone=false;envDone=false;
+  document.getElementById("fs-bow").classList.remove("opened");
+  document.getElementById("lbody").innerHTML="";
+  document.getElementById("sbody").innerHTML="";
+  document.getElementById("lsign").classList.remove("show");
+  document.getElementById("lnext").style.opacity="0";
+  document.getElementById("env-flap").classList.remove("open");
+  document.getElementById("env-peek").classList.remove("show");
+  /* reset card msgs */
+  [0,1,2].forEach(function(i){var e=document.getElementById("cm"+i);if(e)e.classList.remove("reveal");});
+  /* reset mem tree lights */
+  ["ptl1","ptl2","ptl3"].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML="";});
+  goTo("s1");
+});
+

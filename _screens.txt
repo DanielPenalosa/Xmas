@@ -1,0 +1,212 @@
+﻿<!-- ============================================================
+     SCREEN 1 — FULL-SCREEN GIFT BOX
+     ============================================================ -->
+<section class="screen active" id="s1">
+
+  <!-- full-screen ribbon strips -->
+  <div class="ribbon-v"></div>
+  <div class="ribbon-h"></div>
+
+  <!-- realistic bow at center -->
+  <div class="fs-bow" id="fs-bow">
+    <div class="bow-left"></div>
+    <div class="bow-right"></div>
+    <div class="bow-tail-l"></div>
+    <div class="bow-tail-r"></div>
+    <div class="bow-knot"></div>
+  </div>
+
+  <!-- burst particles on open -->
+  <div class="burst" id="burst"></div>
+
+  <!-- tap hint at bottom -->
+  <div class="tap-ring">
+    <span class="tap-text">tap to open</span>
+    <div class="tap-dots">
+      <div class="tap-dot"></div>
+      <div class="tap-dot"></div>
+      <div class="tap-dot"></div>
+    </div>
+  </div>
+
+</section>
+<!-- ============================================================
+     SCREEN MEM — MEMORIES CHRISTMAS TREE
+     ============================================================ -->
+<section class="screen" id="smem">
+  <p class="mem-eyebrow">&#10022; our little moments &#10022;</p>
+  <h2 class="mem-title">Merry Christmas, Babyyy &#127876;</h2>
+  <p class="mem-sub">A tree made of our memories&#8230; just for you.</p>
+
+  <!-- PHOTO TREE -->
+  <div class="photo-tree-wrap">
+    <!-- Star on top — no circle, just the star -->
+    <span class="ptree-star">&#11088;</span>
+
+    <!-- Row 1 — 1 photo -->
+    <div class="ptree-row ptree-row-1">
+      <div class="photo-orn" onclick="openLightbox(this)">
+        <img src="photos/p1.jpg" alt="memory 1"/>
+      </div>
+    </div>
+
+    <div class="ptree-lights" id="ptl1"></div>
+
+    <!-- Row 2 — 2 photos -->
+    <div class="ptree-row ptree-row-2">
+      <div class="photo-orn" onclick="openLightbox(this)">
+        <img src="photos/p2.jpg" alt="memory 2"/>
+      </div>
+      <div class="photo-orn" onclick="openLightbox(this)">
+        <img src="photos/p3.jpg" alt="memory 3"/>
+      </div>
+    </div>
+
+    <div class="ptree-lights" id="ptl2"></div>
+
+    <!-- Row 3 — 3 photos -->
+    <div class="ptree-row ptree-row-3">
+      <div class="photo-orn" onclick="openLightbox(this)">
+        <img src="photos/p4.jpg" alt="memory 4"/>
+      </div>
+      <div class="photo-orn" onclick="openLightbox(this)">
+        <img src="photos/p5.jpg" alt="memory 5"/>
+      </div>
+      <div class="photo-orn" onclick="openLightbox(this)">
+        <img src="photos/p6.jpg" alt="memory 6"/>
+      </div>
+    </div>
+
+    <div class="ptree-lights" id="ptl3"></div>
+
+    <div class="ptree-trunk"></div>
+    <div class="ptree-base"></div>
+  </div>
+
+  <!-- MESSAGE -->
+  <div class="mem-message-wrap anim-done">
+    <div class="mem-msg-deco">&#127876; &#10024; &#127876;</div>
+    <p class="mem-msg-text">
+      Looking at these pictures makes me smile because they remind me of how happy I am whenever I&#39;m with you. Sorry kasi ito pa lang pics natin together so wala ako malagay hehehe. I hope we get to take more pictures together, even just random ones, so we can keep them as memories and look back at them someday.<br/><br/>
+      Honestly, I don&#39;t really mind where we go or what we do, as long as I get to spend those moments with you. Even the simplest things become <em>special</em> when I&#39;m with you. I want more pictures of us, more laughter, more random adventures, and more <em>beautiful memories</em> with you. Hopefully, this little collection will keep growing as we make more memories together. I can&#39;t wait to look back at all these pictures someday and smile, knowing that we made those moments happen.<br/><br/>
+      This is just the beginning, and I hope there are still so many <em>moments waiting for us.</em>
+    </p>
+  </div>
+
+  <button class="btn-mem-next anim-done" id="btn-mem-next">
+    Next...
+  </button>
+
+</section>
+<!-- ============================================================
+     SCREEN TRANS — CINEMATIC BRIDGE
+     ============================================================ -->
+<section class="screen" id="strans">
+  <div class="trans-particles" id="trans-particles"></div>
+  <div class="trans-content">
+    <span class="trans-icon" id="trans-icon">&#9993;</span>
+    <span class="trans-line big" id="tl0">May sulat para sa&#160;iyo.</span>
+    <span class="trans-line" id="tl1">Maingat na pinili ang bawat salita.</span>
+    <span class="trans-line" id="tl2">Isinulat ng isang taong <em>palagi kang naiisip.</em></span>
+    <div class="trans-progress">
+      <div class="trans-dot active" id="td0"></div>
+      <div class="trans-dot" id="td1"></div>
+      <div class="trans-dot" id="td2"></div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SCREEN 3 — ENVELOPE
+     ============================================================ -->
+<section class="screen" id="s3">
+  <p class="env-eyebrow">&#10022; for you &#10022;</p>
+
+  <div class="env-scene" id="env-scene">
+    <div class="env-body">
+      <div class="stamp">&#127876;</div>
+      <div class="env-label-to">Para kay: <strong>Ikaw</strong> &#10084;&#65039;<br/>Somewhere out there&#8230;</div>
+      <div class="env-label-from">- Dann</div>
+      <div class="env-peek" id="env-peek">
+        <div class="epl" style="width:88%"></div><div class="epl" style="width:72%"></div>
+        <div class="epl" style="width:92%"></div><div class="epl" style="width:65%"></div>
+        <div class="epl" style="width:80%"></div><div class="epl" style="width:55%"></div>
+      </div>
+      <div class="env-flap-wrap" id="env-flap"><div class="env-flap-shape"></div></div>
+      <div class="wax-seal" id="wax-seal">&#128156;</div>
+    </div>
+  </div>
+  <p class="env-hint">Tap the envelope to open</p>
+</section>
+<!-- ============================================================
+     SCREEN 4 — LETTER
+     ============================================================ -->
+<section class="screen" id="s4">
+  <div class="lw">
+    <div class="lp">
+      <div class="lhdr">
+        <div class="ldeco">&#127876; &#10024; &#127876;</div>
+        <div class="ldate">December 25, 2024</div>
+      </div>
+      <div id="lbody"></div>
+      <div class="lsign" id="lsign">
+        &#8212; <em> Dan </em> &#127877;
+      </div>
+    </div>
+  </div>
+  <div id="lnext">
+    <div class="letter-actions">
+      <button class="btn-letter-action" id="btn-print-letter">
+        <svg viewBox="0 0 24 24"><path d="M19 8H5a3 3 0 00-3 3v6h4v4h12v-4h4v-6a3 3 0 00-3-3zm-3 11H8v-5h8v5zm3-7a1 1 0 110-2 1 1 0 010 2zm-1-9H6v4h12V3z"/></svg>
+        Print the letter
+      </button>
+    </div>
+    <div style="margin-top:18px">
+      <button class="btn-next" id="btn-to-finale">See your Christmas surprise &#127876; &#8594;</button>
+    </div>
+  </div>
+
+<!-- PRINTER ANIMATION OVERLAY -->
+<div id="print-overlay">
+  <div class="printer-wrap">
+    <div class="printer-paper" id="printer-paper"></div>
+    <div class="printer-body"></div>
+  </div>
+  <div class="printer-status" id="printer-status">Printing&#8230;</div>
+  <div class="printer-action-label" id="printer-action-label"></div>
+</div>
+</section>
+<!-- ============================================================
+     SCREEN 5 — FINALE
+     ============================================================ -->
+<section class="screen" id="s5">
+  <div class="sf-stars" id="sf-stars"></div>
+  <canvas id="sf-snow"></canvas>
+  <div class="tree-wrap" id="tree-wrap">
+    <div class="tree-top-star">&#11088;</div>
+    <div class="tier t1" id="t1"></div><div class="tier t2" id="t2"></div>
+    <div class="tier t3" id="t3"></div><div class="tier t4" id="t4"></div>
+    <div class="trunk"></div><div class="tree-skirt"></div>
+  </div>
+  <div class="gifts-row">
+    <div class="mgift" style="background:linear-gradient(135deg,#7c3dbf,#4a1480)"><div class="mbow">&#127872;</div><div class="mlid" style="background:#2e0860"></div></div>
+    <div class="mgift" style="background:linear-gradient(135deg,#1a6b8a,#0d3d50)"><div class="mbow">&#127872;</div><div class="mlid" style="background:#0a2a38"></div></div>
+    <div class="mgift" style="background:linear-gradient(135deg,#4a8b1a,#2a5010)"><div class="mbow">&#127872;</div><div class="mlid" style="background:#1e3a0a"></div></div>
+  </div>
+  <p class="finale-msg">
+    Merry Christmas, <span>pretty girl!</span> &#127876;<br/>
+    I hope I get to celebrate<br/>more Christmases with you. &#10084;&#65039;
+  </p>
+  <button class="btn-spr" id="btn-spr">One More Surprise? &#127873;</button>
+</section>
+<!-- ============================================================
+     SCREEN 6 — SECRET LAST MESSAGE
+     ============================================================ -->
+<section class="screen" id="s6">
+  <div class="sw">
+    <span class="sw-emoji">&#127775; &#127876; &#10084;&#65039;</span>
+    <h2 class="sw-title">Para sa&#39;yo lang ito&#8230; &#10024;</h2>
+    <div id="sbody"></div>
+    <span class="sw-emoji-bot">&#127873; &#127872; &#9924;&#65039;</span>
+    <button class="btn-replay" id="btn-replay">&#128260; Replay the magic</button>
+  </div>
+</section>
