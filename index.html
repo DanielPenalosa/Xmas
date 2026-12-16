@@ -786,6 +786,15 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 .note-modal-close:hover{color:#8b4020;transform:scale(1.15)}
 .note-modal-heart{text-align:right;margin-top:16px;font-size:1.1em;color:#c88060;font-family:'Caveat',cursive;position:relative;z-index:1}
 
+.btn-jar-back{
+  background:transparent;color:rgba(200,150,255,.55);
+  border:1px solid rgba(180,100,255,.22);border-radius:50px;
+  padding:11px 28px;font-size:.88em;font-family:Georgia,serif;
+  cursor:pointer;letter-spacing:.1em;
+  transition:color .3s,border-color .3s,background .3s;
+  margin-top:8px;
+}
+.btn-jar-back:hover{color:rgba(220,180,255,.9);border-color:rgba(180,100,255,.5);background:rgba(120,0,200,.08)}
 .btn-jar-replay{
   background:transparent;color:rgba(200,150,255,.55);
   border:1px solid rgba(180,100,255,.22);border-radius:50px;
@@ -970,7 +979,11 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
         Print the letter
       </button>
     </div>
-    <div style="margin-top:18px">
+    <div style="margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-letter-action" id="btn-letter-back">
+        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        Back
+      </button>
       <button class="btn-next" id="btn-to-finale">Open your jar of notes &#129701; &#8594;</button>
     </div>
   </div>
@@ -1016,6 +1029,7 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 
   <p class="jar-progress" id="jar-progress"></p>
   <p class="jar-empty" id="jar-empty">The jar is empty&#8230; but your heart is full. &#10084;&#65039;<br/>Merry Christmas, pretty girl.</p>
+  <button class="btn-jar-back" id="btn-jar-back">&#8592; Back</button>
   <button class="btn-jar-replay" id="btn-jar-replay">&#128260; Replay the magic</button>
 </section>
 
@@ -1297,6 +1311,10 @@ function typeIt(id,text,speed,cb){
   tick();
 }
 
+document.getElementById("btn-letter-back").addEventListener("click",function(){
+  goTo("smem"); initMemTree();
+});
+
 document.getElementById("btn-to-finale").addEventListener("click",function(){
   goTo("s5"); initJar();
 });
@@ -1463,6 +1481,10 @@ document.getElementById("note-modal-close").addEventListener("click", function()
 });
 document.getElementById("note-modal-bg").addEventListener("click", function(e){
   if(e.target === this) this.classList.remove("open");
+});
+
+document.getElementById("btn-jar-back").addEventListener("click",function(){
+  goTo("smem"); initMemTree();
 });
 
 document.getElementById("btn-jar-replay").addEventListener("click",function(){
