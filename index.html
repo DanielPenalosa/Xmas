@@ -629,6 +629,7 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   background:radial-gradient(ellipse 120% 90% at 50% 110%,#1a0a2e 0%,#0d0018 50%,#040008 100%);
   padding:30px 20px 100px;
   align-items:center;
+  justify-content:center;
   overflow-y:auto;
 }
 .jar-eyebrow{font-size:.7em;letter-spacing:.32em;color:rgba(200,150,255,.5);text-transform:uppercase;margin-bottom:6px;text-align:center;animation:fadeUp .7s .1s both}
@@ -795,17 +796,6 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   margin-top:8px;
 }
 .btn-jar-back:hover{color:rgba(220,180,255,.9);border-color:rgba(180,100,255,.5);background:rgba(120,0,200,.08)}
-.btn-jar-replay{
-  background:transparent;color:rgba(200,150,255,.55);
-  border:1px solid rgba(180,100,255,.22);border-radius:50px;
-  padding:11px 34px;font-size:.88em;font-family:Georgia,serif;
-  cursor:pointer;letter-spacing:.1em;
-  transition:color .3s,border-color .3s,background .3s;
-  margin-top:8px;
-  opacity:0;transition:opacity .6s;
-}
-.btn-jar-replay.show{opacity:1}
-.btn-jar-replay:hover{color:rgba(220,180,255,.9);border-color:rgba(180,100,255,.5);background:rgba(120,0,200,.08)}
 
 /* ===================== SHARED ===================== */
 .btn-next{background:linear-gradient(135deg,#7c3dbf,#4a1480);color:#f0d8ff;border:1px solid rgba(200,150,255,.28);border-radius:50px;padding:14px 44px;font-size:.95em;font-family:Georgia,serif;cursor:pointer;box-shadow:0 6px 26px rgba(80,0,160,.45),inset 0 1px 0 rgba(255,255,255,.1);transition:transform .2s,box-shadow .2s;letter-spacing:.06em}
@@ -1029,7 +1019,6 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   <p class="jar-progress" id="jar-progress"></p>
   <p class="jar-empty" id="jar-empty">The jar is empty&#8230; but your heart is full. &#10084;&#65039;<br/>Merry Christmas, pretty girl.</p>
   <button class="btn-jar-back" id="btn-jar-back">&#8592; Back</button>
-  <button class="btn-jar-replay" id="btn-jar-replay">&#128260; Replay the magic</button>
 </section>
 
 <!-- NOTE MODAL -->
@@ -1352,7 +1341,6 @@ function initJar(){
   jarRemaining = shuffleArray(jarNotes.map(function(_,i){ return i; }));
 
   document.getElementById("jar-empty").classList.remove("show");
-  document.getElementById("btn-jar-replay").classList.remove("show");
   document.getElementById("jar-sub").textContent = "Tap the jar to pull out a note.";
   updateJarProgress();
 
@@ -1451,7 +1439,6 @@ function onJarTap(){
         document.getElementById("jar-sub").textContent = "You\u2019ve read them all \u2728";
         setTimeout(function(){
           document.getElementById("jar-empty").classList.add("show");
-          document.getElementById("btn-jar-replay").classList.add("show");
         }, 800);
       }
     }, 480);
@@ -1480,22 +1467,6 @@ document.getElementById("note-modal-bg").addEventListener("click", function(e){
 
 document.getElementById("btn-jar-back").addEventListener("click",function(){
   goTo("smem"); initMemTree();
-});
-
-document.getElementById("btn-jar-replay").addEventListener("click",function(){
-  giftDone=false; envDone=false;
-  document.getElementById("fs-bow").classList.remove("opened");
-  document.getElementById("lbody").innerHTML="";
-  document.getElementById("lsign").classList.remove("show");
-  document.getElementById("lnext").style.opacity="0";
-  document.getElementById("env-flap").classList.remove("open");
-  document.getElementById("env-peek").classList.remove("show");
-  /* detach old jar tap listener so initJar re-attaches fresh */
-  var oldWrap = document.getElementById("jar-wrap");
-  var newWrap = oldWrap.cloneNode(true);
-  oldWrap.parentNode.replaceChild(newWrap, oldWrap);
-  ["ptl1","ptl2","ptl3"].forEach(function(id){ var el=document.getElementById(id); if(el) el.innerHTML=""; });
-  goTo("s1");
 });
 function runPrinterAnim(actionLabel,onDone){
   var overlay=document.getElementById("print-overlay");
