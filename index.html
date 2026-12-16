@@ -1195,9 +1195,7 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
           <div class="mem-gift-icon-bg"></div>
           <span class="mem-gift-emoji">✉️</span>
         </div>
-        <div class="mem-gift-title">A Letter</div>
-        <div class="mem-gift-desc">written just<br/>for you</div>
-      </div>
+        <div class="mem-gift-title">A Letter for you</div>
       <div class="mem-gift-pulse"></div>
     </button>
     <button class="mem-gift-btn" id="btn-choose-jar" aria-label="Open the jar">
@@ -1209,8 +1207,6 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
           <span class="mem-gift-emoji">&#129701;</span>
         </div>
         <div class="mem-gift-title">Jar of Notes</div>
-        <div class="mem-gift-desc">shake &amp; pull<br/>each one out</div>
-      </div>
       <div class="mem-gift-pulse"></div>
     </button>
     <button class="mem-gift-btn" id="btn-choose-coupons" aria-label="Open coupons">
@@ -1222,8 +1218,6 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
           <span class="mem-gift-emoji">&#127903;&#65039;</span>
         </div>
         <div class="mem-gift-title">Coupons</div>
-        <div class="mem-gift-desc">3 random<br/>vouchers for you</div>
-      </div>
       <div class="mem-gift-pulse"></div>
     </button>
   </div>
@@ -1844,17 +1838,17 @@ document.getElementById("btn-choose-coupons").addEventListener("click",function(
 /* ===================== S6: CHRISTMAS COUPONS ===================== */
 var couponPool = [
   { emoji:"&#129303;", title:"One Free Hug",        sub:"redeemable anytime, anywhere" },
-  { emoji:"&#128149;", title:"One Date Together",   sub:"you pick the place" },
-  { emoji:"&#128139;", title:"Kisses",              sub:"as many as you want" },
-  { emoji:"&#127860;", title:"I Cook For You",      sub:"your favorite food, made by me" },
-  { emoji:"&#127925;", title:"Your Playlist Night", sub:"we listen to your songs all night" },
-  { emoji:"&#127780;&#65039;", title:"A Walk Together", sub:"just us, no phones" },
-  { emoji:"&#127871;", title:"Movie Night Pick",    sub:"you choose, I won't complain" },
-  { emoji:"&#128247;", title:"Our Photo Together",  sub:"a real picture, finally" },
-  { emoji:"&#9749;",   title:"Coffee Date",         sub:"I'll pay, obviously" },
-  { emoji:"&#128140;", title:"One Honest Letter",   sub:"whatever I'm feeling, written for you" },
-  { emoji:"&#127774;", title:"Stargazing Night",    sub:"just looking up together" },
-  { emoji:"&#128128;", title:"I Say Sorry First",   sub:"no matter what, one free pass" }
+  { emoji:"&#128149;", title:"Date Together",        sub:"you pick where, I'll be there" },
+  { emoji:"&#127873;", title:"Buy You Something",    sub:"anything you want, just say it" },
+  { emoji:"&#128139;", title:"Kisses",               sub:"as many as you want" },
+  { emoji:"&#128139;", title:"Kisses",               sub:"yes, again. unlimited." },
+  { emoji:"&#128139;", title:"Kisses",               sub:"I mean it, take as many as you need" },
+  { emoji:"&#128139;", title:"Kisses",               sub:"okay at this point just kiss me" },
+  { emoji:"&#128139;", title:"Kisses",               sub:"no expiry. ever." },
+  { emoji:"&#128139;", title:"Kisses",               sub:"I ran out of excuses, just kisses" },
+  { emoji:"&#128139;", title:"Kisses",               sub:"you knew this was coming" },
+  { emoji:"&#128139;", title:"Kisses",               sub:"last one. I promise. maybe." },
+  { emoji:"&#128139;", title:"Kisses",               sub:"okay fine, one more. that's it." }
 ];
 
 var pendingRedeemIdx = -1;
