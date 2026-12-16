@@ -393,51 +393,126 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 @keyframes statusBlink{0%,100%{opacity:.5}50%{opacity:1}}
 .printer-action-label{font-size:.95em;color:rgba(220,185,255,.6);font-style:italic}
 
-/* ===================== SCREEN S5 FINALE ===================== */
-#s5{background:radial-gradient(ellipse at 50% 110%,#162a16 0%,#0a160a 35%,#040c10 65%,#020408 100%);text-align:center;overflow:hidden;padding:20px}
-.sf-stars{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
-.sdot{position:absolute;background:#fff;border-radius:50%;animation:twkl var(--td,2s) ease-in-out infinite var(--tdelay,0s)}
-@keyframes twkl{0%,100%{opacity:.18;transform:scale(1)}50%{opacity:1;transform:scale(1.6)}}
-#sf-snow{position:absolute;inset:0;pointer-events:none;z-index:0}
-.tree-wrap{position:relative;width:min(260px,65vw);margin:0 auto 8px;filter:drop-shadow(0 0 44px rgba(60,180,80,.22));z-index:1}
-.tree-top-star{position:absolute;top:-32px;left:50%;transform:translateX(-50%);font-size:2.5em;z-index:10;filter:drop-shadow(0 0 10px rgba(255,220,0,.9));animation:starPulse 1.8s ease-in-out infinite alternate}
-.tier{width:0;height:0;border-left:solid transparent;border-right:solid transparent;border-bottom:solid;margin:0 auto;position:relative}
-.t1{border-width:0 52px 68px 52px;border-bottom-color:#1a6b2a;margin-bottom:-18px}
-.t2{border-width:0 72px 90px 72px;border-bottom-color:#1e7a30;margin-bottom:-22px}
-.t3{border-width:0 96px 112px 96px;border-bottom-color:#22883a;margin-bottom:-26px}
-.t4{border-width:0 122px 128px 122px;border-bottom-color:#268844}
-.tier::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.26) 0%,transparent 38%,transparent 62%,rgba(0,0,0,.2) 100%)}
-.tier::after{content:'';position:absolute;left:18%;right:18%;top:18%;bottom:0;background:linear-gradient(to bottom,rgba(255,255,255,.07),transparent)}
-.trunk{width:28px;height:42px;background:linear-gradient(90deg,#4a2a0a,#7c5230,#4a2a0a);margin:0 auto;border-radius:2px}
-.tree-skirt{width:min(120px,30vw);height:12px;margin:0 auto;background:linear-gradient(90deg,#4a0a8a,#7b1ec8,#4a0a8a);border-radius:0 0 6px 6px;box-shadow:0 4px 14px rgba(100,0,180,.4)}
-.orn{position:absolute;width:12px;height:12px;border-radius:50%;box-shadow:inset -2px -2px 4px rgba(0,0,0,.3),inset 1px 1px 3px rgba(255,255,255,.4);animation:ornG 2s ease-in-out infinite alternate}
-.orn::before{content:'';position:absolute;top:1px;left:2px;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.5)}
-.orn::after{content:'';position:absolute;top:-4px;left:4px;width:4px;height:5px;background:#888;border-radius:1px}
-@keyframes ornG{from{box-shadow:inset -2px -2px 4px rgba(0,0,0,.3),0 0 4px 1px currentColor}to{box-shadow:inset -2px -2px 4px rgba(0,0,0,.3),0 0 11px 4px currentColor}}
-.tl{position:absolute;width:7px;height:9px;border-radius:50%;animation:tlG var(--tld,1.5s) ease-in-out infinite alternate}
-@keyframes tlG{from{opacity:.35;filter:blur(1px)}to{opacity:1;filter:blur(0)}}
-.gifts-row{display:flex;justify-content:center;gap:14px;z-index:1;margin-top:2px}
-.mgift{width:36px;height:30px;border-radius:3px;position:relative;box-shadow:0 4px 12px rgba(0,0,0,.55)}
-.mgift::before{content:'';position:absolute;left:50%;top:0;width:4px;height:100%;transform:translateX(-50%);background:rgba(0,0,0,.7)}
-.mgift::after{content:'';position:absolute;top:50%;left:0;width:100%;height:4px;transform:translateY(-50%);background:rgba(0,0,0,.6)}
-.mbow{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:.9em}
-.mlid{position:absolute;top:-8px;left:-2px;right:-2px;height:9px;border-radius:3px 3px 0 0}
-.finale-msg{font-size:clamp(1.1em,4vw,1.8em);color:#fff;max-width:460px;margin:20px auto 24px;line-height:1.65;text-shadow:0 0 32px rgba(255,220,220,.5);font-weight:normal;position:relative;z-index:1}
-.finale-msg span{color:#f4c842;text-shadow:0 0 22px rgba(244,200,66,.65)}
-.btn-spr{position:relative;z-index:1;background:linear-gradient(135deg,#7c3dbf,#4a1480);color:#f0d8ff;border:1px solid rgba(200,150,255,.3);border-radius:50px;padding:14px 42px;font-size:.95em;font-family:Georgia,serif;cursor:pointer;box-shadow:0 6px 24px rgba(80,0,160,.5),inset 0 1px 0 rgba(255,255,255,.1);transition:transform .2s,box-shadow .2s;letter-spacing:.06em;margin-bottom:20px}
-.btn-spr:hover{transform:translateY(-3px) scale(1.03)}
+/* ===================== SCREEN S5 — JAR ===================== */
+#s5{
+  background:radial-gradient(ellipse 120% 90% at 50% 110%,#1a0a2e 0%,#0d0018 50%,#040008 100%);
+  padding:30px 20px 100px;
+  align-items:center;
+  overflow-y:auto;
+}
+.jar-eyebrow{font-size:.7em;letter-spacing:.32em;color:rgba(200,150,255,.5);text-transform:uppercase;margin-bottom:6px;text-align:center;animation:fadeUp .7s .1s both}
+.jar-title{font-size:clamp(1.3em,4.5vw,2em);font-weight:normal;color:#ecdcff;text-align:center;text-shadow:0 0 30px rgba(180,100,255,.4);margin-bottom:4px;animation:fadeUp .7s .2s both}
+.jar-sub{font-size:.85em;color:rgba(200,160,255,.45);font-style:italic;text-align:center;margin-bottom:28px;animation:fadeUp .7s .3s both}
 
-/* ===================== SCREEN S6 SECRET ===================== */
-#s6{background:radial-gradient(ellipse 100% 80% at 50% 50%,rgba(70,10,110,.8) 0%,transparent 70%),linear-gradient(180deg,#06000e 0%,#0e0020 50%,#040008 100%);text-align:center;padding:30px 20px}
-.sw{max-width:min(540px,90vw);width:100%;background:rgba(255,255,255,.025);border:1px solid rgba(180,120,255,.18);border-radius:28px;padding:clamp(32px,6vw,50px) clamp(20px,6vw,44px);backdrop-filter:blur(14px);box-shadow:0 24px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.04);position:relative;overflow:hidden;margin:0 auto}
-.sw::before{content:'';position:absolute;inset:-1px;border-radius:28px;background:linear-gradient(135deg,rgba(140,40,200,.35),rgba(244,200,66,.18),rgba(120,20,180,.12),rgba(200,100,255,.22));z-index:-1;animation:bGlow 4s linear infinite}
-@keyframes bGlow{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
-.sw-emoji{font-size:1.8em;letter-spacing:12px;animation:breathe 2s infinite;display:block;margin-bottom:12px}
-.sw-title{font-size:clamp(1.1em,3.5vw,1.4em);color:#ecdcff;margin-bottom:20px;font-weight:normal;text-shadow:0 0 22px rgba(180,100,255,.35)}
-#sbody{font-size:clamp(.88em,2vw,.97em);color:#d8b4ff;line-height:1.95;white-space:pre-wrap;margin-bottom:24px;text-align:left}
-.sw-emoji-bot{font-size:1.6em;letter-spacing:10px;animation:breathe 2s infinite 1s;display:block;margin-bottom:24px}
-.btn-replay{background:transparent;color:rgba(200,150,255,.55);border:1px solid rgba(180,100,255,.22);border-radius:50px;padding:11px 34px;font-size:.88em;font-family:Georgia,serif;cursor:pointer;letter-spacing:.1em;transition:color .3s,border-color .3s,background .3s}
-.btn-replay:hover{color:rgba(220,180,255,.9);border-color:rgba(180,100,255,.5);background:rgba(120,0,200,.08)}
+/* jar svg wrapper */
+.jar-wrap{
+  position:relative;
+  width:min(260px,70vw);
+  margin:0 auto 32px;
+  animation:fadeUp .8s .4s both;
+  flex-shrink:0;
+}
+.jar-svg{width:100%;display:block;filter:drop-shadow(0 16px 40px rgba(100,0,200,.35))}
+
+/* notes scattered inside jar area */
+.jar-notes-area{
+  position:absolute;
+  top:18%;left:10%;right:10%;bottom:14%;
+  display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;
+  gap:6px;padding:8px;
+  overflow:hidden;
+}
+.jar-note{
+  width:clamp(38px,10vw,52px);
+  height:clamp(32px,8vw,44px);
+  border-radius:3px;
+  cursor:pointer;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8em;
+  transform:rotate(var(--rot,0deg));
+  transition:transform .2s,box-shadow .2s;
+  animation:notePop .4s cubic-bezier(.34,1.56,.64,1) var(--nd,0s) both;
+  box-shadow:0 2px 8px rgba(0,0,0,.4);
+  flex-shrink:0;
+}
+.jar-note:hover{transform:rotate(0deg) scale(1.18);box-shadow:0 6px 20px rgba(0,0,0,.55);z-index:10}
+.jar-note::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:40%;background:rgba(0,0,0,.12);border-radius:3px 3px 0 0;
+  /* folded top-right corner */
+}
+.jar-note::after{
+  content:'';position:absolute;top:0;right:0;
+  width:30%;height:30%;
+  background:rgba(0,0,0,.18);
+  clip-path:polygon(100% 0,0 0,100% 100%);
+  border-radius:0 3px 0 0;
+}
+@keyframes notePop{from{transform:scale(0) rotate(var(--rot,0deg));opacity:0}to{transform:scale(1) rotate(var(--rot,0deg));opacity:1}}
+.note-icon{font-size:1.1em;pointer-events:none;position:relative;z-index:1}
+
+/* note read badge */
+.jar-note.read::before{filter:brightness(.7)}
+.jar-note.read .note-icon{opacity:.5}
+
+/* progress */
+.jar-progress{font-size:.78em;color:rgba(200,160,255,.5);text-align:center;margin-bottom:20px;animation:fadeUp .7s .5s both}
+
+/* note modal */
+.note-modal-bg{
+  position:fixed;inset:0;z-index:8000;
+  background:rgba(0,0,0,.7);
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);
+  padding:20px;
+}
+.note-modal-bg.open{display:flex}
+.note-modal{
+  position:relative;
+  max-width:min(420px,92vw);
+  width:100%;
+  background:linear-gradient(160deg,#fffdf5,#fff8ee);
+  border-radius:12px;
+  padding:36px 32px 32px;
+  box-shadow:0 24px 80px rgba(0,0,0,.7);
+  border:1px solid rgba(200,170,120,.35);
+  animation:modalPop .35s cubic-bezier(.34,1.56,.64,1) both;
+  overflow:hidden;
+}
+.note-modal::before{
+  content:'';position:absolute;inset:0;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 30px,rgba(170,200,255,.22) 30px,rgba(170,200,255,.22) 31px);
+  background-position:0 54px;pointer-events:none;
+}
+@keyframes modalPop{from{transform:scale(.7) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.note-modal-num{font-size:.7em;letter-spacing:.25em;color:#c88060;text-transform:uppercase;margin-bottom:10px;font-family:'Caveat',cursive}
+.note-modal-text{
+  font-family:'Caveat',cursive;
+  font-size:clamp(1.1em,3vw,1.3em);
+  line-height:1.9;
+  color:#2a1808;
+  position:relative;z-index:1;
+  white-space:pre-wrap;
+}
+.note-modal-close{
+  position:absolute;top:14px;right:18px;
+  font-size:1.4em;color:rgba(160,120,80,.6);cursor:pointer;
+  line-height:1;transition:color .2s,transform .2s;
+  background:none;border:none;font-family:inherit;
+}
+.note-modal-close:hover{color:#8b4020;transform:scale(1.15)}
+.note-modal-heart{text-align:right;margin-top:16px;font-size:1.1em;color:#c88060;font-family:'Caveat',cursive;position:relative;z-index:1}
+
+.btn-jar-replay{
+  background:transparent;color:rgba(200,150,255,.55);
+  border:1px solid rgba(180,100,255,.22);border-radius:50px;
+  padding:11px 34px;font-size:.88em;font-family:Georgia,serif;
+  cursor:pointer;letter-spacing:.1em;
+  transition:color .3s,border-color .3s,background .3s;
+  margin-top:8px;
+}
+.btn-jar-replay:hover{color:rgba(220,180,255,.9);border-color:rgba(180,100,255,.5);background:rgba(120,0,200,.08)}
 
 /* ===================== SHARED ===================== */
 .btn-next{background:linear-gradient(135deg,#7c3dbf,#4a1480);color:#f0d8ff;border:1px solid rgba(200,150,255,.28);border-radius:50px;padding:14px 44px;font-size:.95em;font-family:Georgia,serif;cursor:pointer;box-shadow:0 6px 26px rgba(80,0,160,.45),inset 0 1px 0 rgba(255,255,255,.1);transition:transform .2s,box-shadow .2s;letter-spacing:.06em}
@@ -590,7 +665,7 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
       </button>
     </div>
     <div style="margin-top:18px">
-      <button class="btn-next" id="btn-to-finale">See your Christmas surprise &#127876; &#8594;</button>
+      <button class="btn-next" id="btn-to-finale">Open your jar of notes &#129701; &#8594;</button>
     </div>
   </div>
   <div id="print-overlay">
@@ -603,38 +678,57 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   </div>
 </section>
 
-<!-- S5: FINALE -->
+<!-- S5: JAR OF NOTES -->
 <section class="screen" id="s5">
-  <div class="sf-stars" id="sf-stars"></div>
-  <canvas id="sf-snow"></canvas>
-  <div class="tree-wrap" id="tree-wrap">
-    <div class="tree-top-star">&#11088;</div>
-    <div class="tier t1" id="t1"></div>
-    <div class="tier t2" id="t2"></div>
-    <div class="tier t3" id="t3"></div>
-    <div class="tier t4" id="t4"></div>
-    <div class="trunk"></div>
-    <div class="tree-skirt"></div>
+  <p class="jar-eyebrow">&#10022; a little something for you &#10022;</p>
+  <h2 class="jar-title">A Jar Full of Reasons &#129701;</h2>
+  <p class="jar-sub">Tap each note to open it.</p>
+
+  <div class="jar-wrap">
+    <!-- Glass jar drawn in SVG -->
+    <svg class="jar-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- lid -->
+      <rect x="58" y="10" width="84" height="22" rx="6" fill="url(#lidGrad)" stroke="rgba(180,120,255,.4)" stroke-width="1.2"/>
+      <rect x="66" y="14" width="68" height="10" rx="3" fill="rgba(255,255,255,.12)"/>
+      <!-- jar body -->
+      <path d="M42 36 Q38 50 36 80 L34 210 Q34 228 100 228 Q166 228 166 210 L164 80 Q162 50 158 36 Z"
+            fill="url(#jarGrad)" stroke="rgba(180,120,255,.35)" stroke-width="1.5"/>
+      <!-- glass shine left -->
+      <path d="M50 50 Q46 90 44 150" stroke="rgba(255,255,255,.18)" stroke-width="5" stroke-linecap="round"/>
+      <!-- glass shine right -->
+      <path d="M62 40 Q58 70 57 100" stroke="rgba(255,255,255,.1)" stroke-width="3" stroke-linecap="round"/>
+      <!-- bottom reflection -->
+      <ellipse cx="100" cy="218" rx="52" ry="6" fill="rgba(255,255,255,.07)"/>
+      <defs>
+        <linearGradient id="jarGrad" x1="34" y1="36" x2="166" y2="228" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="rgba(160,80,255,.22)"/>
+          <stop offset="50%" stop-color="rgba(100,20,200,.14)"/>
+          <stop offset="100%" stop-color="rgba(60,0,140,.28)"/>
+        </linearGradient>
+        <linearGradient id="lidGrad" x1="58" y1="10" x2="142" y2="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#7c3dbf"/>
+          <stop offset="100%" stop-color="#4a1480"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Notes inside jar -->
+    <div class="jar-notes-area" id="jar-notes-area"></div>
   </div>
-  <div class="gifts-row">
-    <div class="mgift" style="background:linear-gradient(135deg,#7c3dbf,#4a1480)"><div class="mbow">&#127872;</div><div class="mlid" style="background:#2e0860"></div></div>
-    <div class="mgift" style="background:linear-gradient(135deg,#1a6b8a,#0d3d50)"><div class="mbow">&#127872;</div><div class="mlid" style="background:#0a2a38"></div></div>
-    <div class="mgift" style="background:linear-gradient(135deg,#4a8b1a,#2a5010)"><div class="mbow">&#127872;</div><div class="mlid" style="background:#1e3a0a"></div></div>
-  </div>
-  <p class="finale-msg">Merry Christmas, <span>pretty girl!</span> &#127876;<br/>I hope I get to celebrate<br/>more Christmases with you. &#10084;&#65039;</p>
-  <button class="btn-spr" id="btn-spr">One More Surprise? &#127873;</button>
+
+  <p class="jar-progress" id="jar-progress"></p>
+  <button class="btn-jar-replay" id="btn-jar-replay">&#128260; Replay the magic</button>
 </section>
 
-<!-- S6: SECRET -->
-<section class="screen" id="s6">
-  <div class="sw">
-    <span class="sw-emoji">&#127775; &#127876; &#10084;&#65039;</span>
-    <h2 class="sw-title">Para sa&#39;yo lang ito&#8230; &#10024;</h2>
-    <div id="sbody"></div>
-    <span class="sw-emoji-bot">&#127873; &#127872; &#9924;&#65039;</span>
-    <button class="btn-replay" id="btn-replay">&#128260; Replay the magic</button>
+<!-- NOTE MODAL -->
+<div class="note-modal-bg" id="note-modal-bg">
+  <div class="note-modal" id="note-modal">
+    <button class="note-modal-close" id="note-modal-close">&#10005;</button>
+    <div class="note-modal-num" id="note-modal-num"></div>
+    <div class="note-modal-text" id="note-modal-text"></div>
+    <div class="note-modal-heart">&#10084;&#65039;</div>
   </div>
-</section>
+</div>
 
 <script>
 "use strict";
@@ -887,10 +981,85 @@ function typeIt(id,text,speed,cb){
 }
 
 document.getElementById("btn-to-finale").addEventListener("click",function(){
-  goTo("s5"); buildStars(); buildTreeDecos(); startFinaleSnow();
+  goTo("s5"); initJar();
 });
 
-/* print */
+/* ===================== S5: JAR OF NOTES ===================== */
+var jarNotes = [
+  { color:"#fce4a8", text:"The way you laugh makes everything feel lighter. I genuinely look forward to it every single time." },
+  { color:"#f9b4c8", text:"You're one of the most thoughtful people I've met. You notice things others don't, and that means a lot." },
+  { color:"#b4d9fc", text:"I appreciate how patient you are. You never make me feel rushed or judged, and that's rare." },
+  { color:"#c8f0b0", text:"The way you talk about the things you love — your eyes light up (even through text) and it's one of my favorite things." },
+  { color:"#e4b4fc", text:"You make ordinary conversations feel like something I'd want to remember. I always leave them smiling." },
+  { color:"#fcd4b4", text:"I appreciate how genuine you are. You don't pretend to be someone you're not, and that's really refreshing." },
+  { color:"#b4fce4", text:"You're the kind of person who makes the people around her feel seen. I hope you know that you're seen too." },
+  { color:"#fcb4b4", text:"The little things you do — checking in, being present — they don't go unnoticed. I notice every single one." },
+  { color:"#fce4c8", text:"I appreciate your honesty. Even when it's hard to say something, you say it with kindness. That takes a lot of heart." },
+  { color:"#d4b4fc", text:"You're stronger than you think. And even on the days you don't feel it, I hope you know someone believes in you." },
+  { color:"#b4e4fc", text:"Merry Christmas. I'm really glad you exist. The world is genuinely better with you in it. &#127876;" }
+];
+
+var jarOpenedCount = 0;
+
+function initJar(){
+  var area = document.getElementById("jar-notes-area");
+  area.innerHTML = "";
+  jarOpenedCount = 0;
+  updateJarProgress();
+
+  jarNotes.forEach(function(note, i){
+    var el = document.createElement("div");
+    el.className = "jar-note";
+    el.style.background = note.color;
+    el.style.setProperty("--rot", (Math.random()*26 - 13) + "deg");
+    el.style.setProperty("--nd", (i * 0.06) + "s");
+    el.innerHTML = '<span class="note-icon">&#128393;</span>';
+    el.addEventListener("click", function(){ openNote(i, el); });
+    area.appendChild(el);
+  });
+}
+
+function openNote(i, el){
+  var note = jarNotes[i];
+  document.getElementById("note-modal-num").textContent = "Note " + (i+1) + " of " + jarNotes.length;
+  document.getElementById("note-modal-text").textContent = note.text;
+  document.getElementById("note-modal-bg").classList.add("open");
+  if(!el.classList.contains("read")){
+    el.classList.add("read");
+    jarOpenedCount++;
+    updateJarProgress();
+  }
+}
+
+function updateJarProgress(){
+  var p = document.getElementById("jar-progress");
+  if(jarOpenedCount === 0){
+    p.textContent = "Tap a note to open it \u2728";
+  } else if(jarOpenedCount < jarNotes.length){
+    p.textContent = jarOpenedCount + " of " + jarNotes.length + " notes opened";
+  } else {
+    p.textContent = "You\u2019ve read them all \u2014 Merry Christmas \u2764\uFE0F";
+  }
+}
+
+document.getElementById("note-modal-close").addEventListener("click", function(){
+  document.getElementById("note-modal-bg").classList.remove("open");
+});
+document.getElementById("note-modal-bg").addEventListener("click", function(e){
+  if(e.target === this) this.classList.remove("open");
+});
+
+document.getElementById("btn-jar-replay").addEventListener("click",function(){
+  giftDone=false; envDone=false;
+  document.getElementById("fs-bow").classList.remove("opened");
+  document.getElementById("lbody").innerHTML="";
+  document.getElementById("lsign").classList.remove("show");
+  document.getElementById("lnext").style.opacity="0";
+  document.getElementById("env-flap").classList.remove("open");
+  document.getElementById("env-peek").classList.remove("show");
+  ["ptl1","ptl2","ptl3"].forEach(function(id){ var el=document.getElementById(id); if(el) el.innerHTML=""; });
+  goTo("s1");
+});
 function runPrinterAnim(actionLabel,onDone){
   var overlay=document.getElementById("print-overlay");
   var paper=document.getElementById("printer-paper");
@@ -949,80 +1118,7 @@ function downloadLetterPDF(){
 }
 function escapeHtml(str){ return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
-/* ===================== S5: FINALE ===================== */
-function buildStars(){
-  var field=document.getElementById("sf-stars"); field.innerHTML="";
-  for(var i=0;i<90;i++){
-    var s=document.createElement("div"); s.className="sdot"; var sz=.8+Math.random()*2.4;
-    s.style.cssText="width:"+sz+"px;height:"+sz+"px;left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;--td:"+(1.2+Math.random()*3)+"s;--tdelay:-"+(Math.random()*4)+"s;";
-    field.appendChild(s);
-  }
-}
-function buildTreeDecos(){
-  var td=[{id:"t1",orns:3,colors:["#f7d794","#c97aff","#a0d8f4"]},{id:"t2",orns:5,colors:["#c8f0a0","#f7a0d8","#f4c842","#a0a0f4"]},{id:"t3",orns:6,colors:["#f0a0a0","#c97aff","#f7d794","#c8f0a0"]},{id:"t4",orns:7,colors:["#f0a0a0","#f4c842","#a0f4c8","#f4a0d8","#a0a0f4"]}];
-  td.forEach(function(t){
-    var el=document.getElementById(t.id); if(!el)return;
-    while(el.firstChild) el.removeChild(el.firstChild);
-    t.colors.slice(0,t.orns).forEach(function(col){
-      var o=document.createElement("div"); o.className="orn";
-      o.style.background=col; o.style.color=col;
-      o.style.left=(12+Math.random()*76)+"%"; o.style.top=(18+Math.random()*62)+"%";
-      o.style.animationDelay=(Math.random()*2)+"s"; el.appendChild(o);
-    });
-    for(var i=0;i<t.orns+2;i++){
-      var tl=document.createElement("div"); tl.className="tl";
-      var tlc=["#f7d794","#c97aff","#a0d8f4","#c8f0a0","#f7a0d8"][i%5];
-      tl.style.background=tlc; tl.style.boxShadow="0 0 6px 2px "+tlc;
-      tl.style.left=(8+Math.random()*84)+"%"; tl.style.top=(10+Math.random()*80)+"%";
-      tl.style.setProperty("--tld",(0.6+Math.random()*1.4)+"s");
-      tl.style.animationDelay=(Math.random()*1.5)+"s"; el.appendChild(tl);
-    }
-  });
-}
-function startFinaleSnow(){
-  var c=document.getElementById("sf-snow"),ctx=c.getContext("2d");
-  function rsz(){ c.width=c.offsetWidth||window.innerWidth; c.height=c.offsetHeight||window.innerHeight; }
-  rsz(); window.addEventListener("resize",rsz);
-  var fl=[];
-  for(var i=0;i<60;i++) fl.push({x:Math.random()*800,y:Math.random()*600,r:1+Math.random()*2.5,vy:.4+Math.random()*1.2,vx:(Math.random()-.5)*.4,a:.3+Math.random()*.6});
-  (function loop(){
-    ctx.clearRect(0,0,c.width,c.height);
-    fl.forEach(function(f){
-      f.x+=f.vx; f.y+=f.vy;
-      if(f.y>c.height+5){ f.y=-5; f.x=Math.random()*c.width; }
-      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-      ctx.fillStyle="rgba(255,255,255,"+f.a+")"; ctx.fill();
-    });
-    requestAnimationFrame(loop);
-  })();
-}
-document.getElementById("btn-spr").addEventListener("click",function(){ goTo("s6"); typeIt("sbody",secretText,18,null); });
 
-/* ===================== S6: SECRET ===================== */
-var secretText=[
-  "Okay, 'teh \u2014 ito na ang pinaka-secret part. \uD83E\uDD2B","",
-  "Hindi ko alam kung kailan tayo magiging \"kami\" o kung","paano mauuwi ang lahat ng 'to.","",
-  "Pero alam ko ito:","",
-  "Kapag naririnig ko ang mga Christmas songs, naiisip kita.",
-  "Kapag nakakakita ako ng cute na food, gusto kitang ipadala.",
-  "Kapag may nakakatawang nangyayari, ikaw ang gusto kong ikwento.","",
-  "At yun lang 'yon. Simple lang. \uD83C\uDF84","",
-  "Merry Christmas, pretty girl.","Sana masaya ka ngayon at palagi.","",
-  "\u2014 Siya pa rin. \uD83C\uDF81"
-].join("\n");
-
-document.getElementById("btn-replay").addEventListener("click",function(){
-  giftDone=false; envDone=false;
-  document.getElementById("fs-bow").classList.remove("opened");
-  document.getElementById("lbody").innerHTML="";
-  document.getElementById("sbody").innerHTML="";
-  document.getElementById("lsign").classList.remove("show");
-  document.getElementById("lnext").style.opacity="0";
-  document.getElementById("env-flap").classList.remove("open");
-  document.getElementById("env-peek").classList.remove("show");
-  ["ptl1","ptl2","ptl3"].forEach(function(id){ var el=document.getElementById(id); if(el) el.innerHTML=""; });
-  goTo("s1");
-});
 </script>
 </body>
 </html>
