@@ -839,9 +839,9 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   min-height:1.3em;
 }
 
-/* ---- PRINTER ---- */
+/* ---- GIFT BOX WITH SLOT ---- */
 .cp-printer-wrap{
-  display:flex;flex-direction:column;align-items:center;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
   animation:fadeUp .9s .4s both;
   cursor:pointer;-webkit-tap-highlight-color:transparent;
   position:relative;
@@ -851,134 +851,128 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 .cp-printer-wrap.done{opacity:.45;pointer-events:none}
 
 .cp-printer{
-  width:clamp(180px,52vw,230px);
+  width:clamp(160px,46vw,200px);
   position:relative;
-  filter:drop-shadow(0 12px 28px rgba(0,0,0,.7));
+  filter:drop-shadow(0 14px 32px rgba(80,0,160,.55));
+  transition:filter .2s;
+}
+.cp-printer-wrap:hover .cp-printer{filter:drop-shadow(0 18px 40px rgba(120,0,220,.7))}
+
+/* lid strip on top */
+.cp-box-lid{
+  height:clamp(28px,8vw,36px);
+  background:linear-gradient(160deg,#9b30e8 0%,#6a1ab0 55%,#4a0a90 100%);
+  border-radius:10px 10px 0 0;
+  position:relative;
+  box-shadow:inset 0 2px 6px rgba(255,255,255,.18),inset 0 -2px 4px rgba(0,0,0,.3);
+}
+/* horizontal ribbon on lid */
+.cp-box-lid::before{
+  content:'';position:absolute;top:0;bottom:0;
+  left:50%;transform:translateX(-50%);width:16%;
+  background:linear-gradient(180deg,rgba(255,220,255,.4),rgba(200,100,255,.3));
+}
+/* bow emoji centered on lid */
+.cp-box-lid::after{
+  content:'🎀';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:1.1em;line-height:1;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.5));
 }
 
-/* body of the printer */
-.cp-printer-body{
-  background:linear-gradient(175deg,#2e2e3e 0%,#1e1e2c 55%,#16161f 100%);
-  border-radius:14px 14px 10px 10px;
-  padding:14px 18px 18px;
+/* box body */
+.cp-box-body{
+  background:linear-gradient(160deg,#7c3dbf 0%,#5a1a9a 55%,#3a0870 100%);
+  border-radius:0 0 10px 10px;
   position:relative;
-  border:1px solid rgba(255,255,255,.07);
-  box-shadow:
-    0 4px 0 rgba(0,0,0,.5),
-    inset 0 1px 0 rgba(255,255,255,.1),
-    inset 0 -2px 6px rgba(0,0,0,.4);
+  overflow:visible;
+  box-shadow:inset 2px 0 8px rgba(255,255,255,.07),inset 0 -4px 10px rgba(0,0,0,.35);
+  padding-bottom:clamp(16px,5vw,22px);
 }
-/* top shine */
-.cp-printer-body::before{
-  content:'';position:absolute;top:0;left:12px;right:12px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
-  border-radius:1px;
+/* vertical ribbon on body */
+.cp-box-body::before{
+  content:'';position:absolute;top:0;bottom:0;
+  left:50%;transform:translateX(-50%);width:16%;
+  background:linear-gradient(180deg,rgba(255,220,255,.35),rgba(200,100,255,.22));
+  pointer-events:none;
 }
-/* paper slot — the slit the ticket comes out of */
+/* left shine */
+.cp-box-body::after{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:28%;
+  background:linear-gradient(100deg,rgba(255,255,255,.1),transparent);
+  pointer-events:none;border-radius:0 0 0 10px;
+}
+
+/* THE SLOT — dark slit across the body */
 .cp-slot{
-  background:#0a0a12;
-  border-radius:3px;
-  height:10px;
-  margin-bottom:14px;
-  box-shadow:inset 0 2px 5px rgba(0,0,0,.8),inset 0 -1px 2px rgba(255,255,255,.04);
-  position:relative;overflow:hidden;
-}
-/* slot glow when printing */
-.cp-slot::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent 0%,rgba(120,200,255,.18) 50%,transparent 100%);
-  transform:translateX(-100%);
-  transition:none;
-}
-.cp-printer-wrap.printing .cp-slot::after{
-  animation:slotScan .5s ease-in-out infinite;
-}
-@keyframes slotScan{
-  0%  {transform:translateX(-100%)}
-  100%{transform:translateX(100%)}
-}
-
-/* row of indicator lights */
-.cp-lights{
-  display:flex;align-items:center;gap:8px;
-  margin-bottom:10px;
-}
-.cp-light{
-  width:8px;height:8px;border-radius:50%;
-  box-shadow:0 0 4px 1px currentColor;
-}
-.cp-light.green{color:#4ade80;background:#22c55e;animation:lightBlink 1.8s ease-in-out infinite alternate}
-.cp-light.amber{color:#fbbf24;background:#f59e0b;animation:lightBlink 2.4s ease-in-out infinite alternate .6s}
-.cp-light.off  {color:transparent;background:#2a2a3a;box-shadow:none}
-@keyframes lightBlink{from{opacity:.35}to{opacity:1}}
-
-/* brand label */
-.cp-brand{
-  font-size:.58em;letter-spacing:.28em;color:rgba(255,255,255,.18);
-  text-transform:uppercase;text-align:center;margin-top:4px;
-  font-family:Georgia,serif;
-}
-
-/* button on printer */
-.cp-button{
-  position:absolute;right:18px;top:50%;transform:translateY(-50%);
-  width:22px;height:22px;border-radius:50%;
-  background:linear-gradient(145deg,#5a3abf,#3a1a8f);
-  box-shadow:0 2px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);
-  border:1px solid rgba(100,80,200,.4);
-}
-.cp-printer-wrap:hover .cp-button{background:linear-gradient(145deg,#7a5adf,#5a2aaf)}
-
-/* paper coming out of slot */
-.cp-paper-output{
-  width:calc(100% - 36px);
-  margin:0 18px;
-  position:relative;
+  position:absolute;
+  top:clamp(14px,4vw,18px);
+  left:12%;right:12%;
+  height:7px;
+  background:#0a0010;
+  border-radius:4px;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.9),inset 0 -1px 2px rgba(255,255,255,.05),0 1px 0 rgba(255,255,255,.08);
   overflow:hidden;
-  /* paper slides up out of slot */
+  z-index:3;
+}
+/* scanning glow inside slot while active */
+.cp-printer-wrap.printing .cp-slot::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(180,120,255,.5),transparent);
+  animation:slotScan .6s ease-in-out infinite;
+}
+@keyframes slotScan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+/* paper slides UP out of the slot */
+.cp-paper-output{
+  position:absolute;
+  left:12%;right:12%;
+  bottom:100%;           /* anchored to top of slot area */
+  top:auto;
   height:0;
-  transition:none;
+  overflow:hidden;
+  z-index:2;
 }
 .cp-paper-output.printing{
-  animation:paperSlideOut var(--paper-dur,1.6s) cubic-bezier(.25,.46,.45,.94) forwards;
+  animation:paperSlideOut 1.5s cubic-bezier(.2,.8,.4,1) forwards;
 }
 @keyframes paperSlideOut{
   0%  {height:0}
-  100%{height:var(--paper-h,120px)}
+  100%{height:clamp(90px,24vw,115px)}
 }
-/* paper strip itself */
 .cp-paper-strip{
-  background:linear-gradient(to bottom,#f8f8f0,#f4f4ea);
-  border-radius:0 0 4px 4px;
-  border:1px solid rgba(0,0,0,.08);
-  border-top:none;
-  box-shadow:0 4px 12px rgba(0,0,0,.35);
-  padding:10px 12px 8px;
-  position:relative;
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to bottom,#fafaf2,#f5f5ea);
+  border-radius:4px 4px 0 0;
+  border:1px solid rgba(0,0,0,.09);border-bottom:none;
+  box-shadow:0 -4px 14px rgba(0,0,0,.3);
+  padding:8px 10px 6px;
 }
-/* paper top tear edge */
-.cp-paper-strip::before{
-  content:'';display:block;height:6px;
-  background:
-    radial-gradient(circle at 50% 100%, #f8f8f0 5px, transparent 5px) repeat-x;
-  background-size:12px 6px;
-  margin:-10px -12px 8px;
-}
-/* printed lines on paper */
 .cp-print-line{
   height:2px;border-radius:1px;margin-bottom:5px;
-  background:linear-gradient(90deg,rgba(40,40,60,.25),rgba(40,40,60,.12));
+  background:rgba(60,20,100,.2);
   transform:scaleX(0);transform-origin:left;
 }
-.cp-print-line.w-full{width:88%}
-.cp-print-line.w-short{width:55%}
-.cp-print-line.w-mid  {width:72%}
+.cp-print-line.w-full {width:88%}
+.cp-print-line.w-short{width:52%}
+.cp-print-line.w-mid  {width:70%}
 
-/* hint text */
+/* shake */
+@keyframes boxShake{
+  0%  {transform:rotate(0) translateX(0)}
+  12% {transform:rotate(-6deg) translateX(-4px)}
+  28% {transform:rotate(6deg) translateX(4px)}
+  44% {transform:rotate(-4deg) translateX(-3px)}
+  60% {transform:rotate(4deg) translateX(3px)}
+  76% {transform:rotate(-2deg)}
+  90% {transform:rotate(1deg)}
+  100%{transform:rotate(0)}
+}
+.cp-printer.shaking{animation:boxShake .5s cubic-bezier(.36,.07,.19,.97)}
+
 .cp-hint{
-  font-size:.74em;color:rgba(180,180,220,.45);
+  font-size:.74em;color:rgba(200,160,255,.5);
   letter-spacing:.12em;font-style:italic;
-  margin-top:14px;
   animation:breathe 2s ease-in-out infinite;
 }
 
@@ -1366,30 +1360,25 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 
   <!-- printer -->
   <div class="cp-printer-wrap" id="cp-printer-wrap">
-    <div class="cp-printer">
-      <!-- paper slides out here (above the body) -->
-      <div class="cp-paper-output" id="cp-paper-output">
-        <div class="cp-paper-strip" id="cp-paper-strip">
-          <div class="cp-print-line w-short" id="cpl0"></div>
-          <div class="cp-print-line w-full"  id="cpl1"></div>
-          <div class="cp-print-line w-mid"   id="cpl2"></div>
-          <div class="cp-print-line w-full"  id="cpl3"></div>
-          <div class="cp-print-line w-short" id="cpl4"></div>
-        </div>
-      </div>
-      <!-- printer body -->
-      <div class="cp-printer-body">
-        <div class="cp-lights">
-          <div class="cp-light green" id="cp-light-green"></div>
-          <div class="cp-light amber" id="cp-light-amber"></div>
-          <div class="cp-light off"></div>
-        </div>
+    <div class="cp-printer" id="cp-printer">
+      <!-- lid -->
+      <div class="cp-box-lid"></div>
+      <!-- body with slot -->
+      <div class="cp-box-body">
         <div class="cp-slot" id="cp-slot"></div>
-        <div class="cp-brand">XMAS PRINTER &#10024;</div>
-        <div class="cp-button"></div>
+        <!-- paper slides out of the slot upward -->
+        <div class="cp-paper-output" id="cp-paper-output">
+          <div class="cp-paper-strip" id="cp-paper-strip">
+            <div class="cp-print-line w-short" id="cpl0"></div>
+            <div class="cp-print-line w-full"  id="cpl1"></div>
+            <div class="cp-print-line w-mid"   id="cpl2"></div>
+            <div class="cp-print-line w-full"  id="cpl3"></div>
+            <div class="cp-print-line w-short" id="cpl4"></div>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="cp-hint" id="cp-hint">tap to print</p>
+    <p class="cp-hint" id="cp-hint">tap to open</p>
   </div>
 
   <!-- revealed tickets appear here -->
@@ -1896,8 +1885,8 @@ function initCoupons(){
   pw.classList.remove("done","printing");
   po.style.height = "0";
   po.classList.remove("printing");
-  document.getElementById("cp-hint").textContent = "tap to print";
-  document.getElementById("coupon-sub").textContent = "Tap the printer to print your first coupon.";
+  document.getElementById("cp-hint").textContent = "tap to open";
+  document.getElementById("coupon-sub").textContent = "Tap the box to get your first coupon.";
   /* reset print lines */
   for(var l=0;l<5;l++){
     var ln = document.getElementById("cpl"+l);
@@ -1920,9 +1909,14 @@ document.getElementById("cp-printer-wrap").addEventListener("click", function(){
   po.style.setProperty("--paper-h", paperH + "px");
   po.style.setProperty("--paper-dur", "1.4s");
 
-  /* 1 — slot glow + printer "busy" state */
+  /* 1 — shake the box */
+  var printer = document.getElementById("cp-printer");
+  printer.classList.remove("shaking");
+  void printer.offsetWidth;
+  printer.classList.add("shaking");
+
   pw.classList.add("printing");
-  hint.textContent = "printing\u2026";
+  hint.textContent = "opening\u2026";
 
   /* 2 — paper slides out of slot */
   po.style.height = "0";
@@ -1986,12 +1980,12 @@ document.getElementById("cp-printer-wrap").addEventListener("click", function(){
     couponRevealed++;
 
     if(couponRevealed < 3){
-      sub.textContent = "Tap to print coupon "+(couponRevealed+1)+" of 3.";
-      hint.textContent = "tap to print";
+      sub.textContent = "Tap to get coupon "+(couponRevealed+1)+" of 3.";
+      hint.textContent = "tap to open";
       couponBusy = false;
     } else {
-      sub.textContent = "All 3 printed! Tap any coupon to redeem it. \u2764\uFE0F";
-      hint.textContent = "done \u2728";
+      sub.textContent = "All 3 out! Tap any coupon to redeem it. \u2764\uFE0F";
+      hint.textContent = "empty \u2728";
       pw.classList.add("done");
       couponBusy = false;
     }
