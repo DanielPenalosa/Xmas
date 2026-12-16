@@ -430,6 +430,21 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 }
 .jar-wrap.shaking{animation:jarShake .5s cubic-bezier(.36,.07,.19,.97) both}
 
+/* note chip rumble — each chip jiggles independently */
+@keyframes chipRumble{
+  0%  {transform:translate(0,0)   rotate(var(--cr,0deg))}
+  15% {transform:translate(-3px,-4px) rotate(calc(var(--cr,0deg) - 8deg))}
+  30% {transform:translate(3px,-2px)  rotate(calc(var(--cr,0deg) + 7deg))}
+  45% {transform:translate(-2px,-5px) rotate(calc(var(--cr,0deg) - 5deg))}
+  60% {transform:translate(4px,-3px)  rotate(calc(var(--cr,0deg) + 6deg))}
+  75% {transform:translate(-1px,-2px) rotate(calc(var(--cr,0deg) - 3deg))}
+  90% {transform:translate(2px,-1px)  rotate(calc(var(--cr,0deg) + 2deg))}
+  100%{transform:translate(0,0)   rotate(var(--cr,0deg))}
+}
+.jar-note-chip.rumbling{
+  animation:chipRumble .5s ease-in-out var(--cd,0s) both;
+}
+
 /* notes scattered inside jar area */
 .jar-notes-area{
   position:absolute;
@@ -1061,7 +1076,10 @@ function initJar(){
     var chip = document.createElement("div");
     chip.className = "jar-note-chip";
     chip.style.background = note.color;
-    chip.style.transform = "rotate(" + (Math.random()*20 - 10) + "deg)";
+    var rot = (Math.random()*20 - 10);
+    chip.style.transform = "rotate(" + rot + "deg)";
+    chip.style.setProperty("--cr", rot + "deg");
+    chip.style.setProperty("--cd", (i * 0.03) + "s");
     area.appendChild(chip);
     jarChips.push(chip);
   });
@@ -1081,6 +1099,18 @@ function onJarTap(){
   wrap.classList.remove("shaking");
   void wrap.offsetWidth; // reflow to restart animation
   wrap.classList.add("shaking");
+
+  /* rumble all visible chips in sync with the jar shake */
+  jarChips.forEach(function(chip){
+    if(chip.style.visibility !== "hidden" && !chip.classList.contains("popping")){
+      chip.classList.remove("rumbling");
+      void chip.offsetWidth;
+      chip.classList.add("rumbling");
+    }
+  });
+  setTimeout(function(){
+    jarChips.forEach(function(chip){ chip.classList.remove("rumbling"); });
+  }, 550);
 
   setTimeout(function(){
     wrap.classList.remove("shaking");
