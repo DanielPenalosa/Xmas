@@ -1851,6 +1851,17 @@ var couponPool = [
   { emoji:"&#128139;", title:"Kisses",               sub:"okay fine, one more. that's it." }
 ];
 
+function pickCoupons(){
+  /* always include the first 3 (hug, date, buy something) */
+  var guaranteed = couponPool.slice(0, 3);
+  /* shuffle guaranteed so order is random */
+  for(var i = guaranteed.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = guaranteed[i]; guaranteed[i] = guaranteed[j]; guaranteed[j] = t;
+  }
+  return guaranteed;
+}
+
 var pendingRedeemIdx = -1;
 var couponTickets = [];
 var couponPicked = [];
@@ -1865,13 +1876,8 @@ function initCoupons(){
   couponBusy = false;
   pendingRedeemIdx = -1;
 
-  /* shuffle and pick 3 */
-  var pool = couponPool.slice();
-  couponPicked = [];
-  while(couponPicked.length < 3){
-    var r = Math.floor(Math.random() * pool.length);
-    couponPicked.push(pool.splice(r,1)[0]);
-  }
+  /* always pick the 3 guaranteed coupons in random order */
+  couponPicked = pickCoupons();
 
   /* reset printer */
   var pw = document.getElementById("cp-printer-wrap");
