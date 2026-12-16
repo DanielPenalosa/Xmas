@@ -821,15 +821,107 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 }
 .coupon-eyebrow{font-size:.7em;letter-spacing:.32em;color:rgba(255,160,200,.5);text-transform:uppercase;margin-bottom:6px;text-align:center;animation:fadeUp .7s .1s both}
 .coupon-title{font-size:clamp(1.3em,4.5vw,2em);font-weight:normal;color:#ffe0f0;text-align:center;text-shadow:0 0 30px rgba(255,100,180,.4);margin-bottom:4px;animation:fadeUp .7s .2s both}
-.coupon-sub{font-size:.82em;color:rgba(255,160,200,.4);font-style:italic;text-align:center;margin-bottom:30px;animation:fadeUp .7s .3s both}
+.coupon-sub{font-size:.82em;color:rgba(255,160,200,.4);font-style:italic;text-align:center;margin-bottom:30px;animation:fadeUp .7s .3s both;transition:opacity .4s}
 
-.coupons-stack{
-  display:flex;flex-direction:column;align-items:center;gap:18px;
-  width:100%;max-width:360px;
+/* ---- mystery box ---- */
+.coupon-box-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  margin-bottom:28px;
   animation:fadeUp .8s .4s both;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.coupon-box-wrap.hidden{opacity:0;pointer-events:none;transition:opacity .5s}
+
+.coupon-box{
+  width:clamp(110px,28vw,140px);
+  height:clamp(110px,28vw,140px);
+  position:relative;
+  filter:drop-shadow(0 12px 30px rgba(180,0,80,.5));
 }
 
-/* single coupon ticket */
+/* lid */
+.coupon-box-lid{
+  position:absolute;top:0;left:0;right:0;
+  height:34%;
+  transform-origin:bottom center;
+  transition:transform .55s cubic-bezier(.4,0,.2,1);
+  z-index:3;
+}
+.cbl-front{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,#c8306a,#8b1a4a);
+  border-radius:4px 4px 0 0;
+  box-shadow:inset 0 2px 6px rgba(255,255,255,.18),inset 0 -2px 4px rgba(0,0,0,.3);
+}
+.cbl-front::before{ /* ribbon h */
+  content:'';position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  width:16%;background:linear-gradient(180deg,rgba(255,200,220,.5),rgba(220,100,150,.4));
+}
+.cbl-top{
+  position:absolute;top:-18%;left:-3%;right:-3%;height:36%;
+  background:linear-gradient(160deg,#d84080,#9b2050);
+  border-radius:4px;
+  box-shadow:0 -2px 8px rgba(0,0,0,.3),inset 0 2px 4px rgba(255,255,255,.12);
+}
+.cbl-top::after{ /* bow knot */
+  content:'&#127872;';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);font-size:1.3em;line-height:1;
+}
+
+/* box open: lid flips back */
+.coupon-box.opening .coupon-box-lid{transform:rotateX(-130deg) translateY(-10px)}
+
+/* body */
+.coupon-box-body{
+  position:absolute;bottom:0;left:0;right:0;
+  height:72%;
+  background:linear-gradient(160deg,#c8306a,#8b1a4a 60%,#6a1038);
+  border-radius:0 0 8px 8px;
+  box-shadow:inset 0 -4px 10px rgba(0,0,0,.35),inset 2px 0 6px rgba(255,255,255,.08);
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.cbb-front::before{ /* ribbon v */
+  content:'';position:absolute;left:50%;transform:translateX(-50%);
+  top:0;bottom:0;width:16%;
+  background:linear-gradient(180deg,rgba(255,200,220,.4),rgba(220,100,150,.3));
+}
+.cbb-shine{
+  position:absolute;top:0;left:0;width:40%;height:100%;
+  background:linear-gradient(100deg,rgba(255,255,255,.12),transparent);
+  pointer-events:none;
+}
+.cbb-label{font-size:2em;position:relative;z-index:1;animation:boxFloat 2s ease-in-out infinite}
+@keyframes boxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* shake animation for the box */
+@keyframes boxShake{
+  0%  {transform:rotate(0)}
+  15% {transform:rotate(-7deg) translateX(-4px)}
+  30% {transform:rotate(7deg)  translateX(4px)}
+  45% {transform:rotate(-5deg) translateX(-3px)}
+  60% {transform:rotate(4deg)  translateX(3px)}
+  75% {transform:rotate(-2deg)}
+  90% {transform:rotate(1deg)}
+  100%{transform:rotate(0)}
+}
+.coupon-box.shaking{animation:boxShake .5s cubic-bezier(.36,.07,.19,.97)}
+
+.coupon-box-hint{
+  font-size:.75em;color:rgba(255,160,200,.5);font-style:italic;
+  letter-spacing:.12em;
+  animation:breathe 2.2s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ticket fly-in */
+@keyframes ticketFlyIn{
+  0%  {transform:translateY(-60px) scale(.6) rotate(-8deg);opacity:0}
+  60% {transform:translateY(6px) scale(1.04) rotate(1deg);opacity:1}
+  80% {transform:translateY(-3px) scale(.98) rotate(-.5deg)}
+  100%{transform:translateY(0) scale(1) rotate(0);opacity:1}
+}
 .coupon-ticket{
   width:100%;
   background:linear-gradient(135deg,#fffdf5 0%,#fff0f5 100%);
@@ -840,12 +932,9 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   overflow:hidden;
   cursor:pointer;
   transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
-  animation:couponDrop .5s cubic-bezier(.34,1.56,.64,1) var(--cd,0s) both;
+  animation:ticketFlyIn .6s cubic-bezier(.22,1,.36,1) both;
 }
 .coupon-ticket:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 44px rgba(0,0,0,.65),0 0 20px rgba(255,100,180,.2)}
-@keyframes couponDrop{from{transform:translateY(-30px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
-
-/* serrated left/right edges */
 .coupon-ticket::before{
   content:'';position:absolute;top:0;bottom:0;left:-1px;width:14px;
   background:radial-gradient(circle at 0 50%,transparent 8px,#fffdf5 8px) repeat-y;
@@ -856,63 +945,40 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   background:radial-gradient(circle at 100% 50%,transparent 8px,#fff0f5 8px) repeat-y;
   background-size:14px 18px;
 }
-
 .coupon-inner{
-  margin:0 14px;
-  padding:16px 14px;
+  margin:0 14px;padding:16px 14px;
   display:flex;align-items:center;gap:14px;
   border-left:2px dashed rgba(220,140,160,.35);
   border-right:2px dashed rgba(220,140,160,.35);
   min-height:80px;
 }
-
 .coupon-stamp{
-  flex-shrink:0;
-  width:52px;height:52px;border-radius:50%;
+  flex-shrink:0;width:52px;height:52px;border-radius:50%;
   background:linear-gradient(135deg,#c8306a,#8b1a4a);
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.6em;
+  display:flex;align-items:center;justify-content:center;font-size:1.6em;
   box-shadow:0 4px 14px rgba(180,0,80,.45),inset 0 1px 0 rgba(255,255,255,.2);
   position:relative;
 }
-.coupon-stamp::after{
-  content:'';position:absolute;inset:4px;border-radius:50%;
-  border:1.5px dashed rgba(255,255,255,.35);
-}
-
+.coupon-stamp::after{content:'';position:absolute;inset:4px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.35)}
 .coupon-text-wrap{flex:1}
-.coupon-label{
-  font-size:.62em;letter-spacing:.22em;color:rgba(180,80,120,.55);
-  text-transform:uppercase;margin-bottom:3px;font-family:Georgia,serif;
-}
-.coupon-main{
-  font-family:'Caveat',cursive;
-  font-size:clamp(1.1em,3.5vw,1.3em);
-  color:#2a0818;line-height:1.3;
-}
-.coupon-sub-text{
-  font-size:.7em;color:rgba(160,80,100,.55);font-style:italic;
-  margin-top:3px;font-family:Georgia,serif;
-}
-
-/* redeemed state */
-.coupon-ticket.redeemed{
-  opacity:.55;filter:grayscale(.4);
-}
-.coupon-ticket.redeemed .coupon-stamp{
-  background:linear-gradient(135deg,#888,#555);
-  box-shadow:none;
-}
+.coupon-label{font-size:.62em;letter-spacing:.22em;color:rgba(180,80,120,.55);text-transform:uppercase;margin-bottom:3px;font-family:Georgia,serif}
+.coupon-main{font-family:'Caveat',cursive;font-size:clamp(1.1em,3.5vw,1.3em);color:#2a0818;line-height:1.3}
+.coupon-sub-text{font-size:.7em;color:rgba(160,80,100,.55);font-style:italic;margin-top:3px;font-family:Georgia,serif}
+.coupon-ticket.redeemed{opacity:.55;filter:grayscale(.4)}
+.coupon-ticket.redeemed .coupon-stamp{background:linear-gradient(135deg,#888,#555);box-shadow:none}
 .redeemed-stamp{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);
   font-family:'Caveat',cursive;font-size:1.4em;
   color:rgba(180,0,60,.6);border:2px solid rgba(180,0,60,.5);
   border-radius:4px;padding:2px 8px;letter-spacing:.1em;
   pointer-events:none;white-space:nowrap;
-  text-shadow:0 1px 2px rgba(0,0,0,.2);
 }
 
-/* redeem confirm modal */
+.coupons-stack{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  width:100%;max-width:360px;
+}
+
 .redeem-modal-bg{
   position:fixed;inset:0;z-index:8500;
   background:rgba(0,0,0,.72);
@@ -948,7 +1014,6 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   transition:background .2s,color .2s;
 }
 .btn-redeem-no:hover{background:rgba(200,140,160,.1);color:#8b1a4a}
-
 .btn-coupon-back{
   background:transparent;color:rgba(255,160,200,.55);
   border:1px solid rgba(255,100,160,.22);border-radius:50px;
@@ -1210,8 +1275,27 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 <section class="screen" id="s6">
   <p class="coupon-eyebrow">&#10022; redeemable anytime &#10022;</p>
   <h2 class="coupon-title">Your Christmas Coupons &#127903;&#65039;</h2>
-  <p class="coupon-sub">3 vouchers, randomly picked, just for you.</p>
+  <p class="coupon-sub" id="coupon-sub">Tap the box to reveal your first coupon.</p>
+
+  <!-- mystery box -->
+  <div class="coupon-box-wrap" id="coupon-box-wrap">
+    <div class="coupon-box" id="coupon-box">
+      <div class="coupon-box-lid" id="coupon-box-lid">
+        <div class="cbl-front"></div>
+        <div class="cbl-top"></div>
+      </div>
+      <div class="coupon-box-body">
+        <div class="cbb-front"></div>
+        <div class="cbb-shine"></div>
+        <span class="cbb-label">&#127873;</span>
+      </div>
+    </div>
+    <p class="coupon-box-hint" id="coupon-box-hint">tap to open</p>
+  </div>
+
+  <!-- revealed tickets appear here -->
   <div class="coupons-stack" id="coupons-stack"></div>
+
   <button class="btn-coupon-back" id="btn-coupon-back">&#8592; Back</button>
 </section>
 
@@ -1688,45 +1772,99 @@ var couponPool = [
 
 var pendingRedeemIdx = -1;
 var couponTickets = [];
+var couponPicked = [];
+var couponRevealed = 0;
+var couponBusy = false;
 
 function initCoupons(){
   var stack = document.getElementById("coupons-stack");
   stack.innerHTML = "";
   couponTickets = [];
+  couponRevealed = 0;
+  couponBusy = false;
   pendingRedeemIdx = -1;
 
-  /* pick 3 random unique coupons */
+  /* shuffle and pick 3 */
   var pool = couponPool.slice();
-  var picked = [];
-  while(picked.length < 3){
+  couponPicked = [];
+  while(couponPicked.length < 3){
     var r = Math.floor(Math.random() * pool.length);
-    picked.push(pool.splice(r, 1)[0]);
+    couponPicked.push(pool.splice(r,1)[0]);
   }
 
-  picked.forEach(function(c, i){
-    var ticket = document.createElement("div");
-    ticket.className = "coupon-ticket";
-    ticket.style.setProperty("--cd", (i * 0.12) + "s");
-    ticket.innerHTML =
-      '<div class="coupon-inner">' +
-        '<div class="coupon-stamp">' + c.emoji + '</div>' +
-        '<div class="coupon-text-wrap">' +
-          '<div class="coupon-label">Christmas Coupon</div>' +
-          '<div class="coupon-main">' + c.title + '</div>' +
-          '<div class="coupon-sub-text">' + c.sub + '</div>' +
-        '</div>' +
-      '</div>';
-    ticket.addEventListener("click", function(){
-      if(ticket.classList.contains("redeemed")) return;
-      pendingRedeemIdx = i;
-      document.getElementById("redeem-modal-emoji").innerHTML = c.emoji;
-      document.getElementById("redeem-modal-title").textContent = c.title;
-      document.getElementById("redeem-modal-bg").classList.add("open");
-    });
-    stack.appendChild(ticket);
-    couponTickets.push(ticket);
-  });
+  /* show the box, hide it if coming back */
+  var wrap = document.getElementById("coupon-box-wrap");
+  var box  = document.getElementById("coupon-box");
+  var hint = document.getElementById("coupon-box-hint");
+  var sub  = document.getElementById("coupon-sub");
+  wrap.classList.remove("hidden");
+  box.classList.remove("shaking","opening");
+  hint.style.display = "";
+  sub.textContent = "Tap the box to reveal your first coupon.";
 }
+
+document.getElementById("coupon-box-wrap").addEventListener("click", function(){
+  if(couponBusy || couponRevealed >= 3) return;
+  couponBusy = true;
+
+  var box  = document.getElementById("coupon-box");
+  var hint = document.getElementById("coupon-box-hint");
+  var sub  = document.getElementById("coupon-sub");
+  var wrap = document.getElementById("coupon-box-wrap");
+
+  /* 1. shake */
+  box.classList.remove("shaking");
+  void box.offsetWidth;
+  box.classList.add("shaking");
+
+  setTimeout(function(){
+    /* 2. open lid */
+    box.classList.add("opening");
+
+    setTimeout(function(){
+      /* 3. reveal ticket */
+      var c = couponPicked[couponRevealed];
+      var ticket = document.createElement("div");
+      ticket.className = "coupon-ticket";
+      ticket.innerHTML =
+        '<div class="coupon-inner">' +
+          '<div class="coupon-stamp">' + c.emoji + '</div>' +
+          '<div class="coupon-text-wrap">' +
+            '<div class="coupon-label">Christmas Coupon ' + (couponRevealed+1) + ' of 3</div>' +
+            '<div class="coupon-main">' + c.title + '</div>' +
+            '<div class="coupon-sub-text">' + c.sub + '</div>' +
+          '</div>' +
+        '</div>';
+
+      (function(idx, t){
+        t.addEventListener("click", function(){
+          if(t.classList.contains("redeemed")) return;
+          pendingRedeemIdx = idx;
+          document.getElementById("redeem-modal-emoji").innerHTML = c.emoji;
+          document.getElementById("redeem-modal-title").textContent = c.title;
+          document.getElementById("redeem-modal-bg").classList.add("open");
+        });
+      })(couponRevealed, ticket);
+
+      couponTickets.push(ticket);
+      document.getElementById("coupons-stack").appendChild(ticket);
+      couponRevealed++;
+
+      /* update hint */
+      if(couponRevealed < 3){
+        sub.textContent = "Tap the box again for coupon " + (couponRevealed+1) + " of 3.";
+        box.classList.remove("opening");
+        hint.textContent = "tap for more";
+        couponBusy = false;
+      } else {
+        /* all 3 revealed — hide the box */
+        sub.textContent = "Tap any coupon to redeem it when the time comes. \u2764\uFE0F";
+        setTimeout(function(){ wrap.classList.add("hidden"); }, 500);
+        couponBusy = false;
+      }
+    }, 400);
+  }, 520);
+});
 
 document.getElementById("btn-redeem-no").addEventListener("click", function(){
   document.getElementById("redeem-modal-bg").classList.remove("open");
