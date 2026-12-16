@@ -268,9 +268,9 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 /* ===================== SCREEN MEM — ANIME / CARTOON ===================== */
 #smem{
   background:linear-gradient(180deg,#0a0028 0%,#160040 30%,#0d0035 60%,#06001a 100%);
-  padding:22px 16px 60px;
-  overflow-y:auto;
+  padding:22px 16px 100px;
   position:relative;
+  justify-content:flex-start;
 }
 
 /* ---- night sky layer ---- */
@@ -487,9 +487,9 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 .mem-gift-card{
   width:clamp(118px,30vw,148px);
   border-radius:16px;
-  padding:clamp(14px,3.5vw,20px) clamp(10px,2.5vw,16px) 12px;
+  padding:clamp(20px,4.5vw,26px) clamp(10px,2.5vw,16px) 14px;
   display:flex;flex-direction:column;align-items:center;gap:8px;
-  position:relative;overflow:hidden;
+  position:relative;
   /* cartoon thick outline */
   border:3px solid #fff;
   outline:3px solid rgba(0,0,0,.55);
@@ -523,8 +523,8 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 }
 /* cartoon bow */
 .card-bow{
-  position:absolute;top:-18px;left:50%;transform:translateX(-50%);
-  font-size:1.6em;line-height:1;
+  position:absolute;top:4px;left:50%;transform:translateX(-50%);
+  font-size:1.5em;line-height:1;
   filter:drop-shadow(0 2px 0 rgba(0,0,0,.4));
   z-index:5;
   animation:bowWiggle 2.5s ease-in-out infinite;
@@ -541,6 +541,7 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   position:relative;z-index:3;
   animation:iconJump 1.6s cubic-bezier(.34,1.56,.64,1) infinite;
   display:block;
+  margin-top:22px;
   filter:drop-shadow(0 4px 0 rgba(0,0,0,.3));
 }
 .mem-gift-btn:nth-child(2) .mem-gift-emoji{animation-delay:.5s}
@@ -584,7 +585,7 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 
 /* cartoon "tap" badge */
 .mem-gift-tap{
-  position:absolute;bottom:-10px;right:-10px;
+  position:absolute;bottom:8px;right:8px;
   width:34px;height:34px;border-radius:50%;
   background:#ff4fc8;
   border:2.5px solid #fff;
