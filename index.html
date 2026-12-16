@@ -523,7 +523,6 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
     <p class="mem-msg-text">
       Looking at these pictures makes me smile because they remind me of how happy I am whenever I&#39;m with you. Sorry kasi ito pa lang pics natin together so wala ako malagay hehehe. I hope we get to take more pictures together, even just random ones, so we can keep them as memories and look back at them someday.<br/><br/>
       Honestly, I don&#39;t really mind where we go or what we do, as long as I get to spend those moments with you. Even the simplest things become <em>special</em> when I&#39;m with you. I want more pictures of us, more laughter, more random adventures, and more <em>beautiful memories</em> with you. Hopefully, this little collection will keep growing as we make more memories together. I can&#39;t wait to look back at all these pictures someday and smile, knowing that we made those moments happen.<br/><br/>
-      This is just the beginning, and I hope there are still so many <em>moments waiting for us.</em>
     </p>
   </div>
   <button class="btn-mem-next" id="btn-mem-next">Next&#8230;</button>
@@ -874,9 +873,14 @@ function stopPencil(){ if(!pencilAudio.paused){ pencilAudio.pause(); pencilAudio
 function typeIt(id,text,speed,cb){
   var el=document.getElementById(id); el.innerHTML="";
   var cur=document.createElement("span"); cur.className="cblink"; el.appendChild(cur);
+  var screen=document.getElementById("s4");
   var i=0; startPencil();
   function tick(){
-    if(i<text.length){ cur.before(document.createTextNode(text[i])); i++; setTimeout(tick,speed+Math.random()*16); }
+    if(i<text.length){
+      cur.before(document.createTextNode(text[i])); i++;
+      screen.scrollTo({top:screen.scrollHeight,behavior:"smooth"});
+      setTimeout(tick,speed+Math.random()*16);
+    }
     else{ cur.remove(); stopPencil(); if(cb) cb(); }
   }
   tick();
