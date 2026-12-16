@@ -407,57 +407,93 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 /* jar svg wrapper */
 .jar-wrap{
   position:relative;
-  width:min(260px,70vw);
-  margin:0 auto 32px;
+  width:min(220px,62vw);
+  margin:0 auto 24px;
   animation:fadeUp .8s .4s both;
   flex-shrink:0;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
 }
-.jar-svg{width:100%;display:block;filter:drop-shadow(0 16px 40px rgba(100,0,200,.35))}
+.jar-wrap:active{filter:brightness(1.15)}
+.jar-svg{width:100%;display:block;filter:drop-shadow(0 16px 40px rgba(100,0,200,.35));transition:filter .2s}
+
+/* jar shake */
+@keyframes jarShake{
+  0%  {transform:rotate(0deg) translateX(0)}
+  10% {transform:rotate(-6deg) translateX(-4px)}
+  25% {transform:rotate(6deg)  translateX(4px)}
+  40% {transform:rotate(-5deg) translateX(-3px)}
+  55% {transform:rotate(4deg)  translateX(3px)}
+  70% {transform:rotate(-2deg) translateX(-1px)}
+  85% {transform:rotate(1deg)  translateX(1px)}
+  100%{transform:rotate(0deg) translateX(0)}
+}
+.jar-wrap.shaking{animation:jarShake .5s cubic-bezier(.36,.07,.19,.97) both}
 
 /* notes scattered inside jar area */
 .jar-notes-area{
   position:absolute;
-  top:18%;left:10%;right:10%;bottom:14%;
+  top:20%;left:12%;right:12%;bottom:16%;
   display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;
-  gap:6px;padding:8px;
+  gap:4px;padding:6px;
   overflow:hidden;
+  pointer-events:none;
 }
-.jar-note{
-  width:clamp(38px,10vw,52px);
-  height:clamp(32px,8vw,44px);
+.jar-note-chip{
+  width:clamp(26px,7vw,36px);
+  height:clamp(20px,5.5vw,28px);
   border-radius:3px;
-  cursor:pointer;
   position:relative;
-  display:flex;align-items:center;justify-content:center;
-  font-size:.8em;
-  transform:rotate(var(--rot,0deg));
-  transition:transform .2s,box-shadow .2s;
-  animation:notePop .4s cubic-bezier(.34,1.56,.64,1) var(--nd,0s) both;
-  box-shadow:0 2px 8px rgba(0,0,0,.4);
   flex-shrink:0;
+  transition:opacity .3s, transform .3s;
+  box-shadow:0 1px 5px rgba(0,0,0,.35);
 }
-.jar-note:hover{transform:rotate(0deg) scale(1.18);box-shadow:0 6px 20px rgba(0,0,0,.55);z-index:10}
-.jar-note::before{
-  content:'';position:absolute;top:0;left:0;right:0;
-  height:40%;background:rgba(0,0,0,.12);border-radius:3px 3px 0 0;
-  /* folded top-right corner */
+.jar-note-chip::after{
+  content:'';position:absolute;top:0;right:0;
+  width:35%;height:35%;
+  background:rgba(0,0,0,.15);
+  clip-path:polygon(100% 0,0 0,100% 100%);
 }
-.jar-note::after{
+.jar-note-chip.popping{
+  animation:notePopOut .45s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes notePopOut{
+  0%  {transform:translateY(0) scale(1);opacity:1}
+  60% {transform:translateY(-40px) scale(1.2);opacity:1}
+  100%{transform:translateY(-80px) scale(0);opacity:0}
+}
+
+/* fly-out note (animates from jar to center screen) */
+.fly-note{
+  position:fixed;
+  width:clamp(44px,11vw,60px);
+  height:clamp(36px,9vw,50px);
+  border-radius:4px;
+  z-index:7000;
+  pointer-events:none;
+  box-shadow:0 8px 28px rgba(0,0,0,.55);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2em;
+  transition:none;
+}
+.fly-note::after{
   content:'';position:absolute;top:0;right:0;
   width:30%;height:30%;
-  background:rgba(0,0,0,.18);
+  background:rgba(0,0,0,.15);
   clip-path:polygon(100% 0,0 0,100% 100%);
-  border-radius:0 3px 0 0;
 }
-@keyframes notePop{from{transform:scale(0) rotate(var(--rot,0deg));opacity:0}to{transform:scale(1) rotate(var(--rot,0deg));opacity:1}}
-.note-icon{font-size:1.1em;pointer-events:none;position:relative;z-index:1}
-
-/* note read badge */
-.jar-note.read::before{filter:brightness(.7)}
-.jar-note.read .note-icon{opacity:.5}
 
 /* progress */
-.jar-progress{font-size:.78em;color:rgba(200,160,255,.5);text-align:center;margin-bottom:20px;animation:fadeUp .7s .5s both}
+.jar-progress{font-size:.78em;color:rgba(200,160,255,.5);text-align:center;margin-bottom:20px;animation:fadeUp .7s .5s both;min-height:1.4em}
+
+/* empty jar message */
+.jar-empty{
+  font-size:clamp(.9em,2.5vw,1.1em);color:rgba(220,185,255,.7);
+  text-align:center;font-style:italic;line-height:1.8;
+  max-width:280px;margin:0 auto 20px;
+  opacity:0;transition:opacity .8s;
+}
+.jar-empty.show{opacity:1}
 
 /* note modal */
 .note-modal-bg{
@@ -511,7 +547,9 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   cursor:pointer;letter-spacing:.1em;
   transition:color .3s,border-color .3s,background .3s;
   margin-top:8px;
+  opacity:0;transition:opacity .6s;
 }
+.btn-jar-replay.show{opacity:1}
 .btn-jar-replay:hover{color:rgba(220,180,255,.9);border-color:rgba(180,100,255,.5);background:rgba(120,0,200,.08)}
 
 /* ===================== SHARED ===================== */
@@ -682,22 +720,16 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 <section class="screen" id="s5">
   <p class="jar-eyebrow">&#10022; a little something for you &#10022;</p>
   <h2 class="jar-title">A Jar Full of Reasons &#129701;</h2>
-  <p class="jar-sub">Tap each note to open it.</p>
+  <p class="jar-sub" id="jar-sub">Tap the jar to pull out a note.</p>
 
-  <div class="jar-wrap">
-    <!-- Glass jar drawn in SVG -->
+  <div class="jar-wrap" id="jar-wrap">
     <svg class="jar-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- lid -->
       <rect x="58" y="10" width="84" height="22" rx="6" fill="url(#lidGrad)" stroke="rgba(180,120,255,.4)" stroke-width="1.2"/>
       <rect x="66" y="14" width="68" height="10" rx="3" fill="rgba(255,255,255,.12)"/>
-      <!-- jar body -->
       <path d="M42 36 Q38 50 36 80 L34 210 Q34 228 100 228 Q166 228 166 210 L164 80 Q162 50 158 36 Z"
             fill="url(#jarGrad)" stroke="rgba(180,120,255,.35)" stroke-width="1.5"/>
-      <!-- glass shine left -->
       <path d="M50 50 Q46 90 44 150" stroke="rgba(255,255,255,.18)" stroke-width="5" stroke-linecap="round"/>
-      <!-- glass shine right -->
       <path d="M62 40 Q58 70 57 100" stroke="rgba(255,255,255,.1)" stroke-width="3" stroke-linecap="round"/>
-      <!-- bottom reflection -->
       <ellipse cx="100" cy="218" rx="52" ry="6" fill="rgba(255,255,255,.07)"/>
       <defs>
         <linearGradient id="jarGrad" x1="34" y1="36" x2="166" y2="228" gradientUnits="userSpaceOnUse">
@@ -711,12 +743,11 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
         </linearGradient>
       </defs>
     </svg>
-
-    <!-- Notes inside jar -->
     <div class="jar-notes-area" id="jar-notes-area"></div>
   </div>
 
   <p class="jar-progress" id="jar-progress"></p>
+  <p class="jar-empty" id="jar-empty">The jar is empty&#8230; but your heart is full. &#10084;&#65039;<br/>Merry Christmas, pretty girl.</p>
   <button class="btn-jar-replay" id="btn-jar-replay">&#128260; Replay the magic</button>
 </section>
 
@@ -996,49 +1027,133 @@ var jarNotes = [
   { color:"#fcb4b4", text:"The little things you do — checking in, being present — they don't go unnoticed. I notice every single one." },
   { color:"#fce4c8", text:"I appreciate your honesty. Even when it's hard to say something, you say it with kindness. That takes a lot of heart." },
   { color:"#d4b4fc", text:"You're stronger than you think. And even on the days you don't feel it, I hope you know someone believes in you." },
-  { color:"#b4e4fc", text:"Merry Christmas. I'm really glad you exist. The world is genuinely better with you in it. &#127876;" }
+  { color:"#b4e4fc", text:"Merry Christmas. I'm really glad you exist. The world is genuinely better with you in it. \u2764\uFE0F" }
 ];
 
-var jarOpenedCount = 0;
+var jarRemaining = [];   // shuffled indices not yet drawn
+var jarDrawn = 0;
+var jarBusy = false;
+var jarChips = [];       // chip DOM nodes in order
+
+function shuffleArray(arr){
+  var a = arr.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
 
 function initJar(){
   var area = document.getElementById("jar-notes-area");
   area.innerHTML = "";
-  jarOpenedCount = 0;
+  jarChips = [];
+  jarDrawn = 0;
+  jarBusy = false;
+  jarRemaining = shuffleArray(jarNotes.map(function(_,i){ return i; }));
+
+  document.getElementById("jar-empty").classList.remove("show");
+  document.getElementById("btn-jar-replay").classList.remove("show");
+  document.getElementById("jar-sub").textContent = "Tap the jar to pull out a note.";
   updateJarProgress();
 
   jarNotes.forEach(function(note, i){
-    var el = document.createElement("div");
-    el.className = "jar-note";
-    el.style.background = note.color;
-    el.style.setProperty("--rot", (Math.random()*26 - 13) + "deg");
-    el.style.setProperty("--nd", (i * 0.06) + "s");
-    el.innerHTML = '<span class="note-icon">&#128393;</span>';
-    el.addEventListener("click", function(){ openNote(i, el); });
-    area.appendChild(el);
+    var chip = document.createElement("div");
+    chip.className = "jar-note-chip";
+    chip.style.background = note.color;
+    chip.style.transform = "rotate(" + (Math.random()*20 - 10) + "deg)";
+    area.appendChild(chip);
+    jarChips.push(chip);
   });
+
+  document.getElementById("jar-wrap").addEventListener("click", onJarTap);
+  /* store reference so replay clone gets a fresh listener */
+  document.getElementById("jar-wrap")._jarInit = true;
 }
 
-function openNote(i, el){
-  var note = jarNotes[i];
-  document.getElementById("note-modal-num").textContent = "Note " + (i+1) + " of " + jarNotes.length;
-  document.getElementById("note-modal-text").textContent = note.text;
-  document.getElementById("note-modal-bg").classList.add("open");
-  if(!el.classList.contains("read")){
-    el.classList.add("read");
-    jarOpenedCount++;
-    updateJarProgress();
-  }
+function onJarTap(){
+  if(jarBusy || jarRemaining.length === 0) return;
+  jarBusy = true;
+
+  var wrap = document.getElementById("jar-wrap");
+
+  /* 1. shake the jar */
+  wrap.classList.remove("shaking");
+  void wrap.offsetWidth; // reflow to restart animation
+  wrap.classList.add("shaking");
+
+  setTimeout(function(){
+    wrap.classList.remove("shaking");
+
+    /* 2. pick a random remaining note */
+    var idx = jarRemaining.pop();
+    var note = jarNotes[idx];
+
+    /* 3. pop the last chip out visually */
+    var chip = jarChips[jarChips.length - 1 - jarDrawn];
+    if(chip){
+      chip.classList.add("popping");
+      setTimeout(function(){ chip.style.visibility = "hidden"; }, 450);
+    }
+
+    /* 4. fly a note from jar top to screen center */
+    var jarRect = wrap.getBoundingClientRect();
+    var flyEl = document.createElement("div");
+    flyEl.className = "fly-note";
+    flyEl.style.background = note.color;
+    flyEl.style.left = (jarRect.left + jarRect.width/2 - 30) + "px";
+    flyEl.style.top  = (jarRect.top - 10) + "px";
+    flyEl.innerHTML = "&#128393;";
+    document.body.appendChild(flyEl);
+
+    var targetX = window.innerWidth/2 - 30;
+    var targetY = window.innerHeight/2 - 25;
+
+    /* start position, then animate to center */
+    requestAnimationFrame(function(){
+      flyEl.style.transition = "left .4s cubic-bezier(.34,1.56,.64,1), top .4s cubic-bezier(.34,1.56,.64,1), transform .4s, opacity .3s";
+      flyEl.style.left = targetX + "px";
+      flyEl.style.top  = targetY + "px";
+      flyEl.style.transform = "scale(1.4) rotate(5deg)";
+    });
+
+    /* 5. after fly lands, fade it out and open modal */
+    setTimeout(function(){
+      flyEl.style.opacity = "0";
+      setTimeout(function(){ if(flyEl.parentNode) flyEl.parentNode.removeChild(flyEl); }, 300);
+
+      jarDrawn++;
+      updateJarProgress();
+
+      /* open modal */
+      document.getElementById("note-modal-num").textContent = "Note " + jarDrawn + " of " + jarNotes.length;
+      document.getElementById("note-modal-text").textContent = note.text;
+      document.getElementById("note-modal-bg").classList.add("open");
+
+      jarBusy = false;
+
+      /* all done */
+      if(jarRemaining.length === 0){
+        document.getElementById("jar-sub").textContent = "You\u2019ve read them all \u2728";
+        setTimeout(function(){
+          document.getElementById("jar-empty").classList.add("show");
+          document.getElementById("btn-jar-replay").classList.add("show");
+        }, 800);
+      }
+    }, 480);
+
+  }, 520); /* after shake */
 }
 
 function updateJarProgress(){
   var p = document.getElementById("jar-progress");
-  if(jarOpenedCount === 0){
-    p.textContent = "Tap a note to open it \u2728";
-  } else if(jarOpenedCount < jarNotes.length){
-    p.textContent = jarOpenedCount + " of " + jarNotes.length + " notes opened";
+  var total = jarNotes.length;
+  if(jarDrawn === 0){
+    p.textContent = total + " notes inside \u2728";
+  } else if(jarDrawn < total){
+    p.textContent = (total - jarDrawn) + " note" + (total - jarDrawn !== 1 ? "s" : "") + " left";
   } else {
-    p.textContent = "You\u2019ve read them all \u2014 Merry Christmas \u2764\uFE0F";
+    p.textContent = "";
   }
 }
 
@@ -1057,6 +1172,10 @@ document.getElementById("btn-jar-replay").addEventListener("click",function(){
   document.getElementById("lnext").style.opacity="0";
   document.getElementById("env-flap").classList.remove("open");
   document.getElementById("env-peek").classList.remove("show");
+  /* detach old jar tap listener so initJar re-attaches fresh */
+  var oldWrap = document.getElementById("jar-wrap");
+  var newWrap = oldWrap.cloneNode(true);
+  oldWrap.parentNode.replaceChild(newWrap, oldWrap);
   ["ptl1","ptl2","ptl3"].forEach(function(id){ var el=document.getElementById(id); if(el) el.innerHTML=""; });
   goTo("s1");
 });
