@@ -1206,7 +1206,9 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
           <div class="mem-gift-icon-bg"></div>
           <span class="mem-gift-emoji">&#129701;</span>
         </div>
-        <div class="mem-gift-title">Jar of Notes</div>
+        <div class="mem-gift-title">Reasons I Love You</div>
+        <div class="mem-gift-desc">shake &amp; pull<br/>one out</div>
+      </div>
       <div class="mem-gift-pulse"></div>
     </button>
     <button class="mem-gift-btn" id="btn-choose-coupons" aria-label="Open coupons">
@@ -1303,9 +1305,9 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 
 <!-- S5: JAR OF NOTES -->
 <section class="screen" id="s5">
-  <p class="jar-eyebrow">&#10022; a little something for you &#10022;</p>
-  <h2 class="jar-title">A Jar Full of Reasons &#129701;</h2>
-  <p class="jar-sub" id="jar-sub">Tap the jar to pull out a note.</p>
+  <p class="jar-eyebrow">&#10022; just for you &#10022;</p>
+  <h2 class="jar-title">Reasons Why I Love You &#10084;&#65039;</h2>
+  <p class="jar-sub" id="jar-sub">Tap the jar to pull one out.</p>
 
   <div class="jar-wrap" id="jar-wrap">
     <svg class="jar-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1667,17 +1669,17 @@ document.getElementById("btn-letter-back").addEventListener("click",function(){
 
 /* ===================== S5: JAR OF NOTES ===================== */
 var jarNotes = [
-  { color:"#fce4a8", text:"The way you laugh makes everything feel lighter. I genuinely look forward to it every single time." },
-  { color:"#f9b4c8", text:"You're one of the most thoughtful people I've met. You notice things others don't, and that means a lot." },
-  { color:"#b4d9fc", text:"I appreciate how patient you are. You never make me feel rushed or judged, and that's rare." },
-  { color:"#c8f0b0", text:"The way you talk about the things you love — your eyes light up (even through text) and it's one of my favorite things." },
-  { color:"#e4b4fc", text:"You make ordinary conversations feel like something I'd want to remember. I always leave them smiling." },
-  { color:"#fcd4b4", text:"I appreciate how genuine you are. You don't pretend to be someone you're not, and that's really refreshing." },
-  { color:"#b4fce4", text:"You're the kind of person who makes the people around her feel seen. I hope you know that you're seen too." },
-  { color:"#fcb4b4", text:"The little things you do — checking in, being present — they don't go unnoticed. I notice every single one." },
-  { color:"#fce4c8", text:"I appreciate your honesty. Even when it's hard to say something, you say it with kindness. That takes a lot of heart." },
-  { color:"#d4b4fc", text:"You're stronger than you think. And even on the days you don't feel it, I hope you know someone believes in you." },
-  { color:"#b4e4fc", text:"Merry Christmas. I'm really glad you exist. The world is genuinely better with you in it. \u2764\uFE0F" }
+  { color:"#fce4a8", text:"I love how you smile even when you're trying not to. It always gives you away, and I love that about you." },
+  { color:"#f9b4c8", text:"I love how caring you are. You show up for the people you love in ways most people don't even think to." },
+  { color:"#b4d9fc", text:"I love the way you talk about the things that matter to you. The passion in your words is one of my favorite things." },
+  { color:"#c8f0b0", text:"I love how real you are. You don't put on a show or pretend to be someone you're not, and that's genuinely rare." },
+  { color:"#e4b4fc", text:"I love how patient you are with me. You never make me feel like too much, and that means more than you know." },
+  { color:"#fcd4b4", text:"I love that talking to you feels easy. No pressure, no pretending — just us being honest with each other." },
+  { color:"#b4fce4", text:"I love how thoughtful you are. The little things you notice and remember, they show how much you actually care." },
+  { color:"#fcb4b4", text:"I love your laugh. I don't think I'll ever get tired of it. It makes everything feel warmer somehow." },
+  { color:"#fce4c8", text:"I love how strong you are, even when you don't feel it. You carry a lot and you do it with so much grace." },
+  { color:"#d4b4fc", text:"I love how you make ordinary moments feel like something worth remembering. You have that effect on everything." },
+  { color:"#b4e4fc", text:"I love you. Simply, honestly, and without any reservation. Merry Christmas, pretty girl. \u2764\uFE0F" }
 ];
 
 var jarRemaining = [];   // shuffled indices not yet drawn
@@ -1703,7 +1705,7 @@ function initJar(){
   jarRemaining = shuffleArray(jarNotes.map(function(_,i){ return i; }));
 
   document.getElementById("jar-empty").classList.remove("show");
-  document.getElementById("jar-sub").textContent = "Tap the jar to pull out a note.";
+  document.getElementById("jar-sub").textContent = "Tap the jar to pull one out.";
   updateJarProgress();
 
   jarNotes.forEach(function(note, i){
