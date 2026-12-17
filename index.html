@@ -286,6 +286,18 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   100%{transform:translateY(-110vh) translateX(var(--bx,20px)) scale(1.3);opacity:0}
 }
 
+/* twinkling stars in background */
+#smem-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.smem-star{position:absolute;background:#fff;border-radius:50%;animation:smemTwkl var(--st,2s) ease-in-out infinite var(--sd,0s)}
+@keyframes smemTwkl{0%,100%{opacity:.1;transform:scale(1)}50%{opacity:.85;transform:scale(1.5)}}
+
+/* top decorative aurora band */
+#smem::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:160px;
+  background:linear-gradient(180deg,rgba(120,40,220,.18) 0%,transparent 100%);
+  pointer-events:none;z-index:0;
+}
+
 .mem-eyebrow{
   font-size:.68em;letter-spacing:.34em;color:rgba(200,150,255,.55);
   text-transform:uppercase;margin-bottom:8px;
@@ -356,7 +368,6 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   transform:scale(1.14);
   box-shadow:0 0 0 3px rgba(200,120,255,.5),0 10px 30px rgba(0,0,0,.8),0 0 32px rgba(180,80,255,.65),inset 0 0 10px rgba(0,0,0,.3);
 }
-/* metallic cap */
 .photo-orn::before{
   content:'';position:absolute;top:-3px;left:50%;transform:translateX(-50%);
   width:10px;height:8px;
@@ -364,7 +375,6 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   border-radius:2px 2px 0 0;z-index:3;
   box-shadow:0 -1px 3px rgba(0,0,0,.5);
 }
-/* glass shine on ornament */
 .photo-orn::after{
   content:'';position:absolute;top:8%;left:15%;width:35%;height:28%;
   background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.05));
@@ -414,16 +424,32 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   box-shadow:0 4px 16px rgba(120,0,220,.5),0 0 20px rgba(140,0,255,.25);
   position:relative;z-index:2;
 }
-/* base shine */
 .ptree-base::after{
   content:'';position:absolute;top:0;left:10%;right:10%;height:4px;
   background:rgba(255,255,255,.18);border-radius:4px;
 }
 
+/* ---- gifts section divider ---- */
+.mem-divider{
+  display:flex;align-items:center;gap:12px;
+  width:100%;max-width:min(380px,90vw);
+  margin:18px auto 4px;
+  animation:fadeUp .7s 1.0s both;
+  position:relative;z-index:2;
+}
+.mem-divider-line{
+  flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(180,120,255,.35),transparent);
+}
+.mem-divider-text{
+  font-size:.62em;letter-spacing:.28em;color:rgba(200,150,255,.4);
+  text-transform:uppercase;white-space:nowrap;font-family:Georgia,serif;
+}
+
 /* ---- gift choice cards ---- */
 .mem-gifts{
   display:flex;flex-wrap:wrap;gap:clamp(12px,4vw,24px);justify-content:center;align-items:stretch;
-  margin-top:22px;
+  margin-top:14px;
   animation:fadeUp .8s 1.2s cubic-bezier(.22,1,.36,1) both;
   position:relative;z-index:2;
   max-width:min(480px,96vw);
@@ -447,29 +473,22 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   box-shadow:0 12px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1);
 }
 
-/* letter card */
 .mem-gift-card.card-letter{
   background:linear-gradient(155deg,#2e0a5c 0%,#5a1a9a 50%,#3a0870 100%);
   border:1px solid rgba(200,140,255,.3);
 }
-/* jar card */
 .mem-gift-card.card-jar{
   background:linear-gradient(155deg,#0a0a3e 0%,#1a0a60 50%,#2a0a50 100%);
   border:1px solid rgba(140,100,255,.3);
 }
-
-/* coupon card */
 .mem-gift-card.card-coupon{
   background:linear-gradient(155deg,#1a0a28 0%,#3a0a5a 50%,#200a40 100%);
   border:1px solid rgba(255,140,180,.3);
 }
 .card-coupon .mem-gift-icon-bg{background:radial-gradient(circle,rgba(255,100,180,.35),rgba(180,0,100,.1));animation-delay:.4s}
-
-/* coupon card border glow color override */
 .mem-gift-btn:nth-child(3) .mem-gift-card::before{
   background:linear-gradient(135deg,rgba(255,120,180,.5),rgba(180,20,120,.2),rgba(255,120,180,.4));
 }
-
 
 .mem-gift-card::before{
   content:'';position:absolute;inset:-1px;border-radius:20px;
@@ -478,23 +497,18 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 }
 .mem-gift-btn:hover .mem-gift-card::before{opacity:1}
 
-/* ribbon on card */
 .mem-gift-card::after{
   content:'';position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
   width:3px;
   background:linear-gradient(180deg,rgba(255,200,255,.18),rgba(200,100,255,.35),rgba(255,200,255,.18));
   pointer-events:none;
 }
-
-/* top ribbon bow */
 .card-bow{
   position:absolute;top:-1px;left:50%;transform:translateX(-50%);
   font-size:1.1em;line-height:1;
   filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));
   z-index:3;
 }
-
-/* card shine */
 .card-shine{
   position:absolute;top:0;left:-40%;width:60%;height:100%;
   background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);
@@ -503,6 +517,7 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   pointer-events:none;
 }
 .mem-gift-btn:nth-child(2) .card-shine{animation-delay:1.2s}
+.mem-gift-btn:nth-child(3) .card-shine{animation-delay:2.4s}
 @keyframes cardShine{0%,80%,100%{left:-40%}40%{left:110%}}
 
 .mem-gift-icon-wrap{
@@ -1248,6 +1263,7 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 <!-- SMEM: MEMORIES TREE -->
 <section class="screen" id="smem">
   <div id="smem-bokeh"></div>
+  <div id="smem-stars"></div>
   <p class="mem-eyebrow"><span>✦</span> our little moments <span>✦</span></p>
   <h2 class="mem-title">Merry Christmas, Baby&nbsp;🎄</h2>
   <p class="mem-sub">A tree made of our memories&hellip; just for you.</p>
@@ -1270,6 +1286,12 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
     <div class="ptree-lights" id="ptl3"></div>
     <div class="ptree-trunk"></div>
     <div class="ptree-base"></div>
+  </div>
+
+  <div class="mem-divider">
+    <div class="mem-divider-line"></div>
+    <span class="mem-divider-text">&#127873; choose a gift &#127873;</span>
+    <div class="mem-divider-line"></div>
   </div>
 
   <div class="mem-gifts">
@@ -1665,6 +1687,17 @@ function animateOpen(){
 
 /* ===================== SMEM: MEMORY TREE ===================== */
 function initMemTree(){
+  /* twinkling star field */
+  var sf = document.getElementById("smem-stars");
+  if(sf && !sf._init){
+    sf._init = true;
+    for(var s=0;s<55;s++){
+      var st = document.createElement("div"); st.className="smem-star";
+      var sz = .6+Math.random()*1.8;
+      st.style.cssText="width:"+sz+"px;height:"+sz+"px;left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;--st:"+(1.4+Math.random()*3)+"s;--sd:-"+(Math.random()*4)+"s;";
+      sf.appendChild(st);
+    }
+  }
   /* bokeh orbs */
   var bokeh = document.getElementById("smem-bokeh");
   if(bokeh && !bokeh._init){
