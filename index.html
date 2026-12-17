@@ -1380,7 +1380,7 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
     <div class="lp">
       <div class="lhdr">
         <div class="ldeco">&#127876; &#10024; &#127876;</div>
-        <div class="ldate">December 25, 2024</div>
+        <div class="ldate" id="ldate"></div>
       </div>
       <div id="lbody"></div>
       <div class="lsign" id="lsign">
@@ -1865,7 +1865,15 @@ var letterText=[
   "For now, please take care of yourself, enjoy your Christmas, and don't forget to smile. You deserve all the happiness in the world."
 ].join("\n");
 
+var letterDateStr = "";
+
 function buildLetter(){
+  /* auto-update date */
+  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var now = new Date();
+  letterDateStr = months[now.getMonth()] + " " + now.getDate() + ", " + now.getFullYear();
+  document.getElementById("ldate").textContent = letterDateStr;
+
   document.getElementById("lsign").classList.remove("show");
   document.getElementById("lnext").style.opacity="0";
   typeIt("lbody",letterText,22,function(){
@@ -2291,7 +2299,7 @@ function downloadLetterPDF(){
     '.sg{margin-top:32px;text-align:right;font-style:italic;color:#6a3020;font-size:11pt;line-height:1.8}',
     '</style></head><body><div class="ob">',
     '<p class="hdr">* * * * *</p><h1 class="ttl">A Christmas Letter For You</h1>',
-    '<p class="dt">December 25, 2024</p><hr/>',
+    '<p class="dt">'+letterDateStr+'</p><hr/>',
     '<div class="bd">'+escapeHtml(bodyText)+'</div>',
     '<div class="sg">&mdash; <em> Dan &hearts;</em></div>',
     '<p class="hdr" style="margin-top:36px">* * * * *</p></div></body></html>'
