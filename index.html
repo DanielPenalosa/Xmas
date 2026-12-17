@@ -571,7 +571,93 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
 .trans-line{display:none}
 .trans-progress{display:none}
 
-/* ===================== SCREEN S3 ENVELOPE ===================== */
+/* ===================== SCREEN SQUIZ ===================== */
+#squiz{
+  background:radial-gradient(ellipse 100% 70% at 50% 50%,rgba(50,10,80,.6) 0%,transparent 70%),
+    linear-gradient(180deg,#080010 0%,#120020 50%,#060008 100%);
+  padding:30px 20px 60px;
+  align-items:center;
+  overflow-y:auto;
+}
+.quiz-eyebrow{font-size:.68em;letter-spacing:.34em;color:rgba(200,150,255,.5);text-transform:uppercase;margin-bottom:8px;text-align:center;animation:fadeUp .6s .1s both}
+.quiz-title{font-size:clamp(1.1em,4vw,1.6em);font-weight:normal;color:#ecdcff;text-align:center;margin-bottom:4px;text-shadow:0 0 30px rgba(180,100,255,.4);animation:fadeUp .6s .2s both}
+.quiz-sub{font-size:.8em;color:rgba(200,160,255,.4);font-style:italic;text-align:center;margin-bottom:28px;animation:fadeUp .6s .3s both}
+
+.quiz-card{
+  width:100%;max-width:min(420px,92vw);
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(180,120,255,.2);
+  border-radius:20px;
+  padding:24px 20px 20px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 12px 40px rgba(0,0,0,.55);
+  animation:fadeUp .6s .4s both;
+  position:relative;overflow:hidden;
+}
+.quiz-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#7c3dbf,#c97aff,#7c3dbf);
+  border-radius:20px 20px 0 0;
+}
+.quiz-progress{
+  display:flex;gap:6px;justify-content:center;margin-bottom:20px;
+}
+.quiz-pip{
+  width:28px;height:4px;border-radius:2px;
+  background:rgba(180,120,255,.2);
+  transition:background .4s;
+}
+.quiz-pip.done{background:#c97aff}
+.quiz-pip.active{background:rgba(180,120,255,.55)}
+
+.quiz-num{font-size:.65em;letter-spacing:.22em;color:rgba(200,150,255,.5);text-transform:uppercase;margin-bottom:10px;font-family:Georgia,serif}
+.quiz-question{font-size:clamp(1em,3vw,1.15em);color:#ecdcff;line-height:1.5;margin-bottom:22px;min-height:3em}
+
+.quiz-choices{display:flex;flex-direction:column;gap:9px}
+.quiz-choice{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(180,120,255,.18);
+  border-radius:12px;
+  padding:11px 14px;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,transform .15s;
+  -webkit-tap-highlight-color:transparent;
+  font-size:.92em;color:rgba(220,185,255,.85);
+  text-align:left;
+}
+.quiz-choice:hover{background:rgba(180,120,255,.1);border-color:rgba(180,120,255,.4);transform:translateX(4px)}
+.quiz-choice:active{transform:scale(.97)}
+.quiz-choice .qletter{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;
+  background:rgba(120,40,200,.4);
+  border:1px solid rgba(180,120,255,.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78em;font-weight:bold;color:#c97aff;
+  font-family:Georgia,serif;
+}
+/* correct / wrong states */
+.quiz-choice.correct{
+  background:rgba(60,200,100,.15);border-color:rgba(60,200,100,.5);
+  color:#a8f0c0;pointer-events:none;
+}
+.quiz-choice.correct .qletter{background:rgba(60,200,100,.3);border-color:rgba(60,200,100,.6);color:#a8f0c0}
+.quiz-choice.wrong{
+  background:rgba(220,60,60,.12);border-color:rgba(220,60,60,.4);
+  color:rgba(255,160,160,.7);pointer-events:none;
+}
+.quiz-choice.wrong .qletter{background:rgba(220,60,60,.25);border-color:rgba(220,60,60,.5);color:rgba(255,160,160,.8)}
+.quiz-choice.disabled{pointer-events:none;opacity:.45}
+
+.quiz-feedback{
+  margin-top:14px;min-height:2.2em;
+  font-size:.85em;font-style:italic;text-align:center;
+  line-height:1.5;
+  opacity:0;transition:opacity .4s;
+}
+.quiz-feedback.show{opacity:1}
+.quiz-feedback.ok {color:rgba(100,220,140,.85)}
+.quiz-feedback.err{color:rgba(255,160,160,.85)}
 #s3{
   background:radial-gradient(ellipse 100% 70% at 50% 50%,rgba(50,10,80,.6) 0%,transparent 70%),linear-gradient(180deg,#080010 0%,#120020 50%,#060008 100%);
   text-align:center;gap:12px;justify-content:center;
@@ -1270,6 +1356,24 @@ body{font-family:'Georgia',serif;background:#0a0010;color:#fff;overflow-x:hidden
   <p class="env-hint">Tap the envelope to open</p>
 </section>
 
+<!-- SQUIZ: UNLOCK QUIZ -->
+<section class="screen" id="squiz">
+  <p class="quiz-eyebrow">&#128274; unlock the letter</p>
+  <h2 class="quiz-title">Answer 3 questions to open it &#127876;</h2>
+  <p class="quiz-sub">Get them all right and the letter is yours.</p>
+  <div class="quiz-card">
+    <div class="quiz-progress">
+      <div class="quiz-pip active" id="qpip0"></div>
+      <div class="quiz-pip" id="qpip1"></div>
+      <div class="quiz-pip" id="qpip2"></div>
+    </div>
+    <div class="quiz-num" id="quiz-num">Question 1 of 3</div>
+    <div class="quiz-question" id="quiz-question"></div>
+    <div class="quiz-choices" id="quiz-choices"></div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+  </div>
+</section>
+
 <!-- S4: LETTER -->
 <section class="screen" id="s4">
   <div class="lw">
@@ -1619,7 +1723,132 @@ function openEnv(){
   if(envDone)return; envDone=true;
   document.getElementById("env-flap").classList.add("open");
   setTimeout(function(){ document.getElementById("env-peek").classList.add("show"); },700);
-  setTimeout(function(){ buildLetter(); goTo("s4"); },1950);
+  setTimeout(function(){ goTo("squiz"); initQuiz(); },1950);
+}
+
+/* ===================== SQUIZ: UNLOCK QUIZ ===================== */
+var quizData = [
+  {
+    question: "What\u2019s my favorite color?",
+    choices: ["Black","Blue","Red","White"],
+    answer: 1,
+    wrongMsgs: [
+      "Nope! Hint: think of the sky \u2601\ufe0f",
+      null,
+      "Red? That\u2019s a bit too bold for me haha",
+      "White is clean but no \ud83d\ude02"
+    ],
+    rightMsg: "Yes! Blue like the sky \ud83d\udc99 You know me!"
+  },
+  {
+    question: "Who usually says \u201cI miss you\u201d first?",
+    choices: ["Amby","Dan","Dan","D mo ko mahal."],
+    answer: 1,
+    wrongMsgs: [
+      "Hala, sino si Amby? \ud83e\udd14",
+      null,
+      null,
+      "Ay nako. Pag-isipan mo yan. \ud83d\ude02"
+    ],
+    rightMsg: "It\u2019s Dan! \u2014 but honestly, no you don\u2019t. I always miss you first. \ud83d\ude02"
+  },
+  {
+    question: "What\u2019s my favorite ulam?",
+    choices: ["Adobo","Bicol Express","Sinigang","Baktol"],
+    answer: 0,
+    wrongMsgs: [
+      null,
+      "Bicol Express? Too spicy for me \ud83c\udf36\ufe0f",
+      "Sinigang is good but no \ud83d\ude05",
+      "Baktol?? Ano yun \ud83d\ude02\ud83d\ude02"
+    ],
+    rightMsg: "Adobo! \ud83c\udf73 Classic. You really know me haha"
+  }
+];
+
+var quizCurrent = 0;
+var quizAnswered = false;
+
+function initQuiz(){
+  quizCurrent = 0;
+  quizAnswered = false;
+  updatePips();
+  renderQuestion();
+}
+
+function updatePips(){
+  for(var i=0;i<3;i++){
+    var pip = document.getElementById("qpip"+i);
+    pip.className = "quiz-pip" + (i < quizCurrent ? " done" : i === quizCurrent ? " active" : "");
+  }
+}
+
+function renderQuestion(){
+  var q = quizData[quizCurrent];
+  quizAnswered = false;
+  document.getElementById("quiz-num").textContent = "Question "+(quizCurrent+1)+" of 3";
+  document.getElementById("quiz-question").textContent = q.question;
+  var fb = document.getElementById("quiz-feedback");
+  fb.textContent = "";
+  fb.className = "quiz-feedback";
+
+  var letters = ["A","B","C","D"];
+  var choicesEl = document.getElementById("quiz-choices");
+  choicesEl.innerHTML = "";
+  q.choices.forEach(function(text, i){
+    var btn = document.createElement("button");
+    btn.className = "quiz-choice";
+    btn.innerHTML = '<span class="qletter">'+letters[i]+'</span> '+text;
+    btn.addEventListener("click", function(){ onQuizChoice(i, btn); });
+    choicesEl.appendChild(btn);
+  });
+}
+
+function onQuizChoice(idx, btn){
+  if(quizAnswered) return;
+  quizAnswered = true;
+
+  var q = quizData[quizCurrent];
+  var fb = document.getElementById("quiz-feedback");
+  var allBtns = document.getElementById("quiz-choices").querySelectorAll(".quiz-choice");
+
+  /* mark all disabled */
+  allBtns.forEach(function(b){ b.classList.add("disabled"); });
+
+  if(idx === q.answer){
+    btn.classList.remove("disabled");
+    btn.classList.add("correct");
+    fb.textContent = q.rightMsg;
+    fb.className = "quiz-feedback ok show";
+
+    setTimeout(function(){
+      quizCurrent++;
+      updatePips();
+      if(quizCurrent < 3){
+        renderQuestion();
+      } else {
+        /* all correct — open letter */
+        fb.textContent = "Opening your letter\u2026 \u2728";
+        setTimeout(function(){ buildLetter(); goTo("s4"); }, 900);
+      }
+    }, 1600);
+  } else {
+    btn.classList.remove("disabled");
+    btn.classList.add("wrong");
+    /* also highlight correct */
+    allBtns[q.answer].classList.remove("disabled");
+    allBtns[q.answer].classList.add("correct");
+
+    var msg = (q.wrongMsgs && q.wrongMsgs[idx]) ? q.wrongMsgs[idx] : "Not quite! Try the right one next time \ud83d\ude02";
+    fb.textContent = msg;
+    fb.className = "quiz-feedback err show";
+
+    setTimeout(function(){
+      /* re-render same question */
+      quizAnswered = false;
+      renderQuestion();
+    }, 2000);
+  }
 }
 
 /* ===================== S4: LETTER ===================== */
@@ -1669,6 +1898,7 @@ function typeIt(id,text,speed,cb){
 }
 
 document.getElementById("btn-letter-back").addEventListener("click",function(){
+  quizCurrent = 0; quizAnswered = false;
   goTo("smem"); initMemTree();
 });
 
