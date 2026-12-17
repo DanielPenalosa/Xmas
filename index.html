@@ -1839,20 +1839,11 @@ function onQuizChoice(idx, btn){
   } else {
     btn.classList.remove("disabled");
     btn.classList.add("wrong");
-    /* also highlight correct */
-    if(Array.isArray(q.answer)){
-      q.answer.forEach(function(ai){ allBtns[ai].classList.remove("disabled"); allBtns[ai].classList.add("correct"); });
-    } else {
-      allBtns[q.answer].classList.remove("disabled");
-      allBtns[q.answer].classList.add("correct");
-    }
-
-    var msg = (q.wrongMsgs && q.wrongMsgs[idx]) ? q.wrongMsgs[idx] : "Not quite! Try the right one next time \ud83d\ude02";
+    var msg = (q.wrongMsgs && q.wrongMsgs[idx]) ? q.wrongMsgs[idx] : "Not quite! Try again \ud83d\ude02";
     fb.textContent = msg;
     fb.className = "quiz-feedback err show";
 
     setTimeout(function(){
-      /* re-render same question */
       quizAnswered = false;
       renderQuestion();
     }, 2000);
