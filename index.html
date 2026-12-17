@@ -1733,24 +1733,24 @@ var quizData = [
     choices: ["Black","Blue","Red","White"],
     answer: 1,
     wrongMsgs: [
-      "Nope! Hint: think of the sky \u2601\ufe0f",
+      "Nope!!",
       null,
-      "Red? That\u2019s a bit too bold for me haha",
-      "White is clean but no \ud83d\ude02"
+      "Really Baby!?!?",
+      "You don't know me ha"
     ],
     rightMsg: "Yes! Blue like the sky \ud83d\udc99 You know me!"
   },
   {
     question: "Who usually says \u201cI miss you\u201d first?",
     choices: ["Amby","Dan","Dan","D mo ko mahal."],
-    answer: 1,
+    answer: [1,2], 
     wrongMsgs: [
-      "Hala, sino si Amby? \ud83e\udd14",
+      "Noooo!! \ud83e\udd14",
       null,
       null,
-      "Ay nako. Pag-isipan mo yan. \ud83d\ude02"
+      "Di mo talaga ako love."
     ],
-    rightMsg: "It\u2019s Dan! \u2014 but honestly, no you don\u2019t. I always miss you first. \ud83d\ude02"
+    rightMsg: "Of couse It's me!! duhh"
   },
   {
     question: "What\u2019s my favorite ulam?",
@@ -1758,9 +1758,9 @@ var quizData = [
     answer: 0,
     wrongMsgs: [
       null,
-      "Bicol Express? Too spicy for me \ud83c\udf36\ufe0f",
+      "Bicol Express? That's ur fave. \ud83c\udf36\ufe0f",
       "Sinigang is good but no \ud83d\ude05",
-      "Baktol?? Ano yun \ud83d\ude02\ud83d\ude02"
+      "Baktol?? Parang ikaw pag 'di ligo HAHAHAHA\ud83d\ude02\ud83d\ude02"
     ],
     rightMsg: "Adobo! \ud83c\udf73 Classic. You really know me haha"
   }
@@ -1815,9 +1815,13 @@ function onQuizChoice(idx, btn){
   /* mark all disabled */
   allBtns.forEach(function(b){ b.classList.add("disabled"); });
 
-  if(idx === q.answer){
+  if(idx === q.answer || (Array.isArray(q.answer) && q.answer.indexOf(idx) !== -1)){
     btn.classList.remove("disabled");
     btn.classList.add("correct");
+    /* if array answer, highlight all correct options */
+    if(Array.isArray(q.answer)){
+      q.answer.forEach(function(ai){ allBtns[ai].classList.remove("disabled"); allBtns[ai].classList.add("correct"); });
+    }
     fb.textContent = q.rightMsg;
     fb.className = "quiz-feedback ok show";
 
@@ -1836,8 +1840,12 @@ function onQuizChoice(idx, btn){
     btn.classList.remove("disabled");
     btn.classList.add("wrong");
     /* also highlight correct */
-    allBtns[q.answer].classList.remove("disabled");
-    allBtns[q.answer].classList.add("correct");
+    if(Array.isArray(q.answer)){
+      q.answer.forEach(function(ai){ allBtns[ai].classList.remove("disabled"); allBtns[ai].classList.add("correct"); });
+    } else {
+      allBtns[q.answer].classList.remove("disabled");
+      allBtns[q.answer].classList.add("correct");
+    }
 
     var msg = (q.wrongMsgs && q.wrongMsgs[idx]) ? q.wrongMsgs[idx] : "Not quite! Try the right one next time \ud83d\ude02";
     fb.textContent = msg;
