@@ -2321,18 +2321,20 @@ function downloadLetterPDF(){
     '<!DOCTYPE html>',
     '<html lang="en"><head>',
     '<meta charset="UTF-8"/>',
-    '<title>Christmas Letter</title>',
+    '<meta name="viewport" content="width=device-width,initial-scale=1"/>',
+    '<title>Christmas Letter From Dan</title>',
     '<style>',
     '@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&display=swap");',
     '*{box-sizing:border-box;margin:0;padding:0}',
-    'body{font-family:"Caveat",cursive;background:#fffdf5;color:#2a1808;padding:48px 56px;line-height:1.9;font-size:14pt}',
-    '.ob{border:1.5px solid rgba(200,170,120,.6);border-radius:4px;padding:36px 44px}',
+    'body{font-family:"Caveat",cursive;background:#fffdf5;color:#2a1808;padding:40px 32px;line-height:1.9;font-size:14pt}',
+    '.ob{border:1.5px solid rgba(200,170,120,.6);border-radius:4px;padding:32px 36px}',
     '.hdr{text-align:center;margin-bottom:8px;font-size:10pt;letter-spacing:6px;color:#c88060}',
     '.ttl{text-align:center;font-size:16pt;font-weight:normal;color:#8b2020;margin-bottom:4px}',
     '.dt{text-align:right;font-size:10pt;color:#a08060;font-style:italic;margin-bottom:20px}',
     'hr{border:none;border-top:1px solid rgba(200,170,120,.4);margin:14px 0 22px}',
     '.bd{white-space:pre-wrap;font-size:13pt;line-height:2}',
     '.sg{margin-top:32px;text-align:right;font-style:italic;color:#6a3020;font-size:12pt;line-height:1.8}',
+    '.note{margin-top:28px;text-align:center;font-size:9pt;color:#b09070;font-style:italic}',
     '</style></head><body><div class="ob">',
     '<p class="hdr">* * * * *</p>',
     '<h1 class="ttl">A Christmas Letter For You</h1>',
@@ -2340,20 +2342,31 @@ function downloadLetterPDF(){
     '<div class="bd">' + escapeHtml(bodyText) + '</div>',
     '<div class="sg">&mdash; <em> Dan &hearts;</em></div>',
     '<p class="hdr" style="margin-top:36px">* * * * *</p>',
-    '</div></body></html>'
+    '</div>',
+    '<p class="note">On iPhone: tap the Share button &rarr; Save to Files &nbsp;&bull;&nbsp; On Android: tap the menu &rarr; Download</p>',
+    '</body></html>'
   ].join("");
 
   var blob = new Blob([html], { type: "text/html;charset=utf-8" });
   var url  = URL.createObjectURL(blob);
-  var a    = document.createElement("a");
-  a.href     = url;
-  a.download = "Christmas-Letter-From-Dan.html";
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(function(){
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }, 1000);
+
+  /* iOS Safari ignores <a download> for blob URLs — open in new tab instead */
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if(isIOS){
+    window.open(url, "_blank");
+    /* can't revoke immediately — tab still needs it */
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+  } else {
+    var a = document.createElement("a");
+    a.href     = url;
+    a.download = "Christmas-Letter-From-Dan.html";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
 }
 function escapeHtml(str){ return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
