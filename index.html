@@ -2129,14 +2129,12 @@ var couponPool = [
 ];
 
 function pickCoupons(){
-  /* always include the first 3 (hug, date, buy something) */
-  var guaranteed = couponPool.slice(0, 3);
-  /* shuffle guaranteed so order is random */
-  for(var i = guaranteed.length - 1; i > 0; i--){
+  var pool = couponPool.slice();
+  for(var i = pool.length - 1; i > 0; i--){
     var j = Math.floor(Math.random() * (i + 1));
-    var t = guaranteed[i]; guaranteed[i] = guaranteed[j]; guaranteed[j] = t;
+    var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
   }
-  return guaranteed;
+  return pool.slice(0, 3);
 }
 
 var pendingRedeemIdx = -1;
